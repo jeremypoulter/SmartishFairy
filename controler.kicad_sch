@@ -17248,7 +17248,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "495da62b-9e8b-41e1-a62c-2b68a706c211")
 		(property "Reference" "D24"
 			(at 361.95 52.07 0)
@@ -17260,7 +17260,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ28A"
+		(property "Value" "SMBJ36A"
 			(at 361.95 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19102,7 +19102,7 @@
 		)
 		(uuid "45bdc245-0404-403a-b825-0b106679d901")
 	)
-	(text "MAIN_IN (12-50 V) = Data_In pin 4 or Main_In terminal, diode-OR-ed (reverse-polarity protection).\nTVS is DNP: fit SMBJ28A only on 12-24 V builds (no TVS can protect 60 V parts above ~33 V).\nF1 (PTC rated >= 60 V; choose the part and check its fault-current rating) protects the Data_Out pin 4 pass-through.\nHVBUS = MAIN_IN through SS310 (pass-through) and/or the boost converter. Each driver sheet takes HVBUS and makes VS either with its own\nLM5164 buck (set by the DAC) or with a 0R bypass link - never both. DEFAULT POPULATION: pass-through + bypass links; the buck parts inside the\ndriver sheet and the boost block (U12) are DNP, with their strap resistors, so the firmware reads them as not fitted."
+	(text "MAIN_IN (12-50 V) = Data_In pin 4 or Main_In terminal, diode-OR-ed (reverse-polarity protection).\nTVS (SMBJ36A) is fitted by default: standoff 36 V, clamps ~58 V, so the default build supports MAIN_IN up to 36 V. For 12-24 V builds a lower-voltage TVS (SMBJ28A) can replace it;\nfor strings above 36 V leave it off (no TVS can protect the 60 V-rated parts above ~36 V).\nF1 (PTC rated >= 60 V; choose the part and check its fault-current rating) protects the Data_Out pin 4 pass-through.\nHVBUS = MAIN_IN through SS310 (pass-through) and/or the boost converter. Each driver sheet takes HVBUS and makes VS either with its own\nLM5164 buck (set by the DAC) or with a 0R bypass link - never both. DEFAULT POPULATION: pass-through + bypass links; the buck parts inside the\ndriver sheet and the boost block (U12) are DNP, with their strap resistors, so the firmware reads them as not fitted."
 		(exclude_from_sim no)
 		(at 299.72 30.48 0)
 		(effects

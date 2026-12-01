@@ -7,7 +7,7 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 
 ### Key Features
 - Control up to 12 output channels (6 pairs of lights)
-- Single 12-50V main input; strings up to about 48V (run each output at its light string's rated voltage)
+- Single 12-50V main input. **The default build supports up to 36 V** (fitted SMBJ36A TVS; covers 31-36 V light strings); strings up to about 48V are possible by leaving the TVS off and observing the notes below (run each output at its light string's rated voltage)
 - Multiple operating modes for different control schemes, configured over USB (no DIP switches)
 - Compatible with common lighting protocols (WS2812, SPI)
 - Based on the powerful RP2040 microcontroller
@@ -16,7 +16,7 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 ## Hardware Specifications
 
 ### Power and Output
-- **Single main input, 12-50 V DC** (`MAIN_IN`): Data_In pin 4 (V+ over the lighting-control cable) or the Main_In terminal, diode-OR-ed for reverse-polarity protection. Data_Out pin 4 passes the input power on through a 3A PTC fuse. A TVS footprint is provided but unfitted; fit SMBJ28A only on 12-24 V builds (no TVS can protect the 60 V-rated parts above about 33 V), and connect the supply to the board before plugging it into the wall.
+- **Single main input, 12-50 V DC** (`MAIN_IN`): Data_In pin 4 (V+ over the lighting-control cable) or the Main_In terminal, diode-OR-ed for reverse-polarity protection. Data_Out pin 4 passes the input power on through a 3A PTC fuse. An SMBJ36A TVS is fitted by default (36 V standoff, ~58 V clamp), which is what limits the default build to 36 V; swap in an SMBJ28A for 12-24 V builds, or leave it off for MAIN_IN above 36 V (no TVS can protect the 60 V-rated parts above about 36 V, so that is at your own risk), and connect the supply to the board before plugging it into the wall.
 - **High-voltage bus (`HVBUS`)** feeds the per-driver supplies. Build options: **pass-through** (SS310 from MAIN_IN: MAIN_IN is already the string voltage, 24-50 V) and/or a **boost converter** for a "12 V mode" (XL6019E1, software-set 26-50 V, about 30 W from 12 V, MAIN_IN <= ~24 V on boost builds (a boost cannot output less than its input minus the diode drop, and the XL6019E1 VIN absolute maximum is 45 V); the diode must be >= 60 V).
 - **Per-driver supply** (inside each driver sheet): either a **software-set LM5164 buck** (HVBUS -> VSn, about 24-50 V, 1 A each) or a 0R link from HVBUS to VSn (shared voltage). Fit one or the other for each driver.
 - **Software control:** an I2C DAC (MCP4728, one channel per converter) injects current into each converter's feedback pin; the ADC reads VS1-VS3 and HVBUS back so the firmware can trim to the exact voltage. Every converter enable has a pull-down, so nothing runs until the firmware has set the DAC. Set the DAC's EEPROM power-up values to the maximum code (lowest voltage) for the three bucks and to 0 V for the boost, so nothing is injected into the boost feedback pin while MAIN_IN is absent (USB-only). The DAC is powered from 3.3 V, so keep codes at or below 3.2 V. Keep each driver's VSn at least about 8 V below HVBUS: the buck's ripple injection depends on that headroom.
@@ -27,7 +27,7 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 - Supply voltage monitoring: each VS rail is divided by about 17 (100K/6.2K) into an RP2040 ADC pin (52 V reads 3.0 V). A 10k + 10nF filter after each divider limits injection into the ADC pins while 3.3 V is still starting.
 
 ### Build variants (default population)
-The schematic marks the optional converter blocks DNP, so the **default build is the simple one**: pass-through diode D25 plus 0R links R44-R46 from HVBUS to VS1-VS3, with all three drivers sharing the MAIN_IN voltage (24-50 V).
+The schematic marks the optional converter blocks DNP, so the **default build is the simple one**: pass-through diode D25 plus 0R links R44-R46 from HVBUS to VS1-VS3, with all three drivers sharing the MAIN_IN voltage (24-36 V with the default TVS; up to 50 V with the TVS removed).
 
 | Variant | Fit | Do not fit |
 |---------|-----|------------|
@@ -88,13 +88,13 @@ There are no DIP switches. Settings (output modes and input mode below) are stor
 
 ### Hardware Requirements
 - The SmartishFairy board (RP2040 + 3 x L6226QTR dual full-bridge drivers)
-- Appropriate power supply (rated for your fairy lights, up to 50V)
+- Appropriate power supply (rated for your fairy lights, up to 36V on the default build, 50V with the TVS removed)
 - Connecting wires/jumpers
 - Fairy light strings (compatible with the voltage of your setup)
 
 ### Wiring
 1. Check which build variant your board is (see Build variants) and, for per-driver buck builds, that each driver's voltage is at or below the string's rating.
-2. Connect the main power supply (12-50 V) to Data_In pin 4 or to the Main_In terminal, with its ground, **before** switching it on at the wall.
+2. Connect the main power supply (12-36 V on the default build) to Data_In pin 4 or to the Main_In terminal, with its ground, **before** switching it on at the wall.
 3. Connect the fairy-light strings to the output terminals.
 4. Connect USB-C and set the operating modes (see Configuration).
 
