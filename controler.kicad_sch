@@ -10768,4 +10768,15 @@
 			)
 		)
 	)
+	(text "R31 (DNF): optional external pull-up of the flash chip select (QSPI_SS) to 3V3.\nNot fitted by default: the RP2040 QSPI_SS pad has its own pull-up, and R21/SW1 (BOOT) only pull it low while pressed.\nFit it only if the flash is seen to glitch during power-up."
+		(exclude_from_sim no)
+		(at 236.22 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06c688da-e079-4c21-bc44-f54a21fd79c7")
+	)
 )
