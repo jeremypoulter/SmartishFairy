@@ -17,11 +17,11 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 
 ### Power and Output
 - **Single main input, 12-50 V DC** (`MAIN_IN`): Data_In pin 4 (V+ over the lighting-control cable) or the Main_In terminal, diode-OR-ed for reverse-polarity protection. Data_Out pin 4 passes the input power on through a 3A PTC fuse. An SMBJ36A TVS is fitted by default (36 V standoff, ~58 V clamp), which is what limits the default build to 36 V; swap in an SMBJ28A for 12-24 V builds, or leave it off for MAIN_IN above 36 V (no TVS can protect the 60 V-rated parts above about 36 V, so that is at your own risk), and connect the supply to the board before plugging it into the wall.
-- **High-voltage bus (`HVBUS`)** feeds the per-driver supplies. Build options: **pass-through** (SS310 from MAIN_IN: MAIN_IN is already the string voltage, 24-50 V) and/or a **boost converter** for a "12 V mode" (XL6019E1, software-set 26-50 V, about 30 W from 12 V, MAIN_IN <= ~24 V on boost builds (a boost cannot output less than its input minus the diode drop, and the XL6019E1 VIN absolute maximum is 45 V); the diode must be >= 60 V).
-- **Per-driver supply** (inside each driver sheet): either a **software-set LM5164 buck** (HVBUS -> VSn, about 24-50 V, 1 A each) or a 0R link from HVBUS to VSn (shared voltage). Fit one or the other for each driver.
-- **Software control (only with the optional converters):** an I2C DAC (MCP4728, one channel per converter) injects current into each converter's feedback pin; the ADC reads VS1-VS3 and HVBUS back so the firmware can trim to the exact voltage. Every converter enable has a pull-down, so nothing runs until the firmware has set the DAC. Set the DAC's EEPROM power-up values to the maximum code (lowest voltage) for the three bucks and to 0 V for the boost, so nothing is injected into the boost feedback pin while MAIN_IN is absent (USB-only). The DAC is powered from 3.3 V, so keep codes at or below 3.2 V. Keep each driver's VSn at least about 8 V below HVBUS: the buck's ripple injection depends on that headroom.
-- **DAC and expander are optional:** the default build has no boost or per-driver buck, so U13 (MCP4728), U14 (PCA9538), their I2C and strap pull-ups (R82-R87) and decoupling (C68/C69) are DNP. Fit them together with any optional converter; the firmware probes I2C at start-up and treats no ACK as "no optional converters fitted" (enable the RP2040's internal pull-ups for the probe, since the 4.7K pull-ups are DNP too).
-- **Build straps:** an I2C expander (PCA9538) drives the converter enables and reads one strap per optional block (boost, buck 1-3): a 0R to GND in the block means it is fitted, a 100K pull-up means it is not. One firmware therefore adapts to whatever was assembled.
+- **High-voltage bus (`HVBUS`)** feeds the per-driver supplies. Build options: **pass-through** (SS310 from MAIN_IN: MAIN_IN is already the string voltage, 24-50 V) and/or a plug-in **boost module** for a "12 V mode" (XL6019E1, software-set 26-50 V, about 30 W from 12 V, MAIN_IN <= ~24 V on boost builds (a boost cannot output less than its input minus the diode drop, and the XL6019E1 VIN absolute maximum is 45 V); the diode must be >= 60 V).
+- **Per-driver supply** (a socket in each driver sheet): either a plug-in **software-set LM5164 buck module** (HVBUS -> VSn, about 24-50 V, 1 A each) or the 0R link from HVBUS to VSn (shared voltage). Use one or the other for each driver: remove the 0R link before plugging a module in.
+- **Software control (for the plug-in modules):** an I2C DAC (MCP4728, one channel per converter) injects current into each converter's feedback pin; the ADC reads VS1-VS3 and HVBUS back so the firmware can trim to the exact voltage. Every converter enable has a pull-down, so nothing runs until the firmware has set the DAC. Set the DAC's EEPROM power-up values to the maximum code (lowest voltage) for the three bucks and to 0 V for the boost, so nothing is injected into the boost feedback pin while MAIN_IN is absent (USB-only). The DAC is powered from 3.3 V, so keep codes at or below 3.2 V. Keep each driver's VSn at least about 8 V below HVBUS: the buck's ripple injection depends on that headroom.
+- **DAC and expander are fitted on every build:** U13 (MCP4728) and U14 (PCA9538) with their I2C and strap pull-ups (R82-R87) and decoupling (C68/C69) cost about $2-3 per board and let one firmware cope with any combination of modules. With no module plugged in, the ID straps simply read "not fitted".
+- **Build straps:** the I2C expander (PCA9538) drives the module enables and reads one strap per module socket (boost, buck 1-3): the module ties its ID pin to GND, and a 100K pull-up on the main board reads high when the socket is empty. One firmware therefore adapts to whatever is plugged in.
 - Output channels: 12 channels total (6 strings, each wired as one H-bridge output pair), 3 x L6226QTR dual full-bridge drivers. The L6226 can drive both outputs of a bridge high at once, which the independent output modes rely on. Sized for one 1000-LED string per output (about 6-12 W at 31 V).
 - Overcurrent trip: R_CL = 22K gives about 0.5A (I = 11050 / R_CL). Each driver's EN/OCD pins form one fault node (pull-up + 5.6nF); a fault disables both bridges of that driver and is readable on its EN_FAULT GPIO.
 - Logic power: a 5 V LM5164 buck (about 320 kHz, 1 A) from MAIN_IN, set to 5.3 V so the rail still has at least 4.5 V behind the output diodes, feeds the system 5 V rail (diode-OR-ed with USB 5 V, so USB-only bench configuration works) and, separately, the optional ESP module. 3.3 V comes from an AP2112K LDO off the 5 V rail. The 5 V DOUT buffer is only guaranteed on main power; on USB-only power the rail can sag below the buffer's 4.5 V minimum.
@@ -29,22 +29,31 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 
 ### Schematic structure
 - **Top sheet** (`SmartishFairy.kicad_sch`): external connectors (outputs, Data_In/Out, Main_In, USB-C), mounting holes, the level shifters / buffers (74LVC2G17 for DIN/CLK in, 74AHCT1G125 for DOUT out), the USB ESD array, the ESP sockets (D1 mini and the 3-pin header) and the sheet symbols.
-- **Power** (`power.kicad_sch`): input power management - MAIN_IN diode-OR, TVS, PTC, pass-through diode, optional boost, 5 V logic buck, USB/5 V OR-ing, 3.3 V LDO, HVBUS sense, optional DAC/expander, test pads.
+- **Power** (`power.kicad_sch`): input power management - MAIN_IN diode-OR, TVS, PTC, pass-through diode, boost module socket, 5 V logic buck, USB/5 V OR-ing, 3.3 V LDO, HVBUS sense, DAC/expander, test pads.
 - **Controller** (`controler.kicad_sch`): RP2040, flash, crystal, SWD, UART, status LEDs, boot button.
-- **Driver1-3** (`driver.kicad_sch`, shared): L6226Q bridge, optional per-driver buck / 0R link, and that driver's VS sense divider and test pad.
+- **Driver1-3** (`driver.kicad_sch`, shared): L6226Q bridge, the buck module socket and 0R bypass link, and that driver's VS sense divider and test pad.
+
+### Plug-in converter modules (`modules/`)
+The boost and the per-driver buck are separate small boards with their own KiCad projects (schematics only so far; the module PCBs are not drawn yet). Each stands on its edge and plugs into a vertical 2.54 mm socket on the main board through a right-angle male header:
+
+| Module | Project | Socket | Pins |
+|--------|---------|--------|------|
+| Boost (XL6019E1, MAIN_IN -> HVBUS) | `modules/boost` | J19, 1x11 | 1 MAIN_IN, 2 GND, 3 HVBUS, 4 GND, 5 BOOST_EN, 6 DAC0, 7 ID_BOOST, 8 GND, 9 HVBUS, 10 GND, 11 MAIN_IN |
+| Per-driver buck (LM5164, HVBUS -> VS) | `modules/buck` | J20 / J21 / J22, 1x9 | 1 HVBUS, 2 GND, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 GND, 9 HVBUS |
+
+Both pinouts are mirror-symmetric, so a module plugged in backwards only swaps its enable and ID pins (the enable then sits high and the strap shorts the expander output to GND through the module) and never puts a high voltage on a control pin. Two or three pins carry each power rail; the VS and HVBUS bulk capacitors stay on the main board. Mind the module height under the ESP module.
 
 ### Build variants (default population)
-The schematic marks the optional converter blocks DNP, so the **default build is the simple one**: pass-through diode D25 plus 0R links R44-R46 from HVBUS to VS1-VS3, with all three drivers sharing the MAIN_IN voltage (24-36 V with the default TVS; up to 50 V with the TVS removed).
+The **default build is the simple one**: pass-through diode D25 plus the 0R links R44 / R59 / R67 from HVBUS to VS1-VS3, with all three drivers sharing the MAIN_IN voltage (24-36 V with the default TVS; up to 50 V with the TVS removed) and no modules plugged in.
 
 | Variant | Fit | Do not fit |
 |---------|-----|------------|
-| Default (shared voltage) | D25 and the 0R bypass link in each driver sheet (R44 / R59 / R67 for drivers 1 / 2 / 3) | boost block (U12, L5, D26, R75-R79, C62-C64) and the buck parts in each driver sheet (U15 / U16 / U17, L2-L4, C50-C61, R45-R46, R54-R58, R60-R66, R68-R74) |
-| Per-driver voltage | the buck parts for that driver (U15 = driver 1, U16 = 2, U17 = 3, with its parts and 0R strap) | that driver's 0R bypass link (R44 / R59 / R67) - never both |
-| 12 V mode (low-power) | boost block U12; MAIN_IN <= ~24 V | - |
+| Default (shared voltage) | D25 and the 0R bypass link in each driver sheet | no modules |
+| Per-driver voltage | a buck module in that driver's socket (J20 = driver 1, J21 = 2, J22 = 3) | that driver's 0R bypass link (R44 / R59 / R67) - never both |
+| 12 V mode (low-power) | a boost module in J19; MAIN_IN <= ~24 V | - |
 
-The unfitted blocks' 0R strap resistors are also left off, so the firmware reads them as "not fitted".
 
-The per-driver buck is drawn once, inside `driver.kicad_sch`, which all three driver sheets share. A plain DNP flag therefore applies to all three drivers at once; to build a mix (for example a buck on one driver only) use KiCad 10 design variants or edit the DNP flags of that driver's instance (I have not verified how KiCad 10 applies variants per sheet instance).
+The driver sheet is shared by the three drivers, so the 0R link and the buck socket are one symbol each with three references (R44/R59/R67, J20/J21/J22).
 
 ### Optional ESP32 / WLED module
 A Wemos D1 mini (generic pinout) pair of 1x8 sockets, with the module stacked above the board (low parts can sit underneath; allow roughly 8 mm of clearance), plus a 3-pin header (5V / DATA / GND) for any other module. External-antenna module variants avoid any WiFi keep-out concern.
@@ -148,3 +157,4 @@ Contributions to the SmartishFairy project are welcome! Please feel free to subm
 
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details.
+
