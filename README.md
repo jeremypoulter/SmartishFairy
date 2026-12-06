@@ -1,12 +1,14 @@
 # SmartishFairy
 
+> **Status - work in progress.** The KiCad 10 schematics describe the current design. The PCB layout (`SmartishFairy.kicad_pcb`) is the **previous hardware revision**, upgraded to KiCad 10 format only: it does not match the schematic (different regulator, enable circuit, power input, GPIO assignment and button) and, on that layout, the data/power terminals are wired straight to the USB VBUS. **Do not fabricate it.** Run *Update PCB from Schematic*, re-route, and pass DRC with schematic parity before ordering boards. There is also no firmware in this repository yet (see Firmware).
+
 ## Overview
 SmartishFairy is a smart controller for inexpensive consumer fairy lights that provides advanced control features at an affordable price. This project allows you to transform ordinary fairy light strings into programmable, dynamic lighting installations with various effects and control options.
 
 ### Key Features
 - Control up to 12 output channels (6 pairs of lights)
-- Support for high voltage input (up to 50V)
-- Multiple operating modes for different control schemes
+- Single 12-50V main input. **The default build supports up to 36 V** (fitted SMBJ36A TVS; covers 31-36 V light strings); strings up to about 48V are possible by leaving the TVS off and observing the notes below (run each output at its light string's rated voltage)
+- Multiple operating modes for different control schemes, configured over USB (no DIP switches)
 - Compatible with common lighting protocols (WS2812, SPI)
 - Based on the powerful RP2040 microcontroller
 - Cost-effective solution for home or commercial lighting displays
@@ -14,19 +16,71 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 ## Hardware Specifications
 
 ### Power and Output
-- Input voltage: up to 50V DC
-- Output channels: 12 channels total (6 sets, assuming 2 channels per set)
-- Driver: 3 × L6226QTR dual channel motor drivers
+- **Single main input, 12-50 V DC** (`MAIN_IN`): Data_In pin 4 (V+ over the lighting-control cable) or the Main_In terminal, diode-OR-ed for reverse-polarity protection. Data_Out pin 4 passes the input power on through a 3A PTC fuse. An SMBJ36A TVS is fitted by default (36 V standoff, ~58 V clamp), which is what limits the default build to 36 V; swap in an SMBJ28A for 12-24 V builds, or leave it off for MAIN_IN above 36 V (no TVS can protect the 60 V-rated parts above about 36 V, so that is at your own risk), and connect the supply to the board before plugging it into the wall.
+- **High-voltage bus (`HVBUS`)** feeds the per-driver supplies. Build options: **pass-through** (SS310 from MAIN_IN: MAIN_IN is already the string voltage, 24-50 V) and/or a plug-in **boost module** for a "12 V mode" (XL6019E1, software-set 26-50 V, about 30 W from 12 V, MAIN_IN <= ~24 V on boost builds (a boost cannot output less than its input minus the diode drop, and the XL6019E1 VIN absolute maximum is 45 V); the diode must be >= 60 V).
+- **Per-driver supply** (a socket in each driver sheet): either a plug-in **software-set LM5164 buck module** (HVBUS -> VSn, about 24-50 V, 1 A each) or a **link plug** across the socket's HVBUS and VS pins (shared voltage). Use one or the other for each driver: the link plug and the module occupy the same socket pins, so they cannot both be fitted.
+- **Software control (for the plug-in modules):** an I2C DAC (MCP4728, one channel per converter) injects current into each converter's feedback pin; the ADC reads VS1-VS3 and HVBUS back so the firmware can trim to the exact voltage. Every converter enable has a pull-down, so nothing runs until the firmware has set the DAC. Set the DAC's EEPROM power-up values to the maximum code (lowest voltage) for the three bucks and to 0 V for the boost, so nothing is injected into the boost feedback pin while MAIN_IN is absent (USB-only). The DAC is powered from 3.3 V, so keep codes at or below 3.2 V. Keep each driver's VSn at least about 8 V below HVBUS: the buck's ripple injection depends on that headroom.
+- **DAC and expander are fitted on every build:** U13 (MCP4728) and U14 (PCA9538) with their I2C and strap pull-ups (R82-R87) and decoupling (C68/C69) cost about $2-3 per board and let one firmware cope with any combination of modules. With no module plugged in, the ID straps simply read "not fitted".
+- **Build straps:** the I2C expander (PCA9538) drives the module enables and reads one strap per module socket (boost, buck 1-3): the module ties its ID pin to GND, and a 100K pull-up on the main board reads high when the socket is empty. One firmware therefore adapts to whatever is plugged in.
+- Output channels: 12 channels total (6 strings, each wired as one H-bridge output pair), 3 x L6226QTR dual full-bridge drivers. The L6226 can drive both outputs of a bridge high at once, which the independent output modes rely on. Sized for one 1000-LED string per output (about 6-12 W at 31 V).
+- Overcurrent trip: R_CL = 22K gives about 0.5A (I = 11050 / R_CL). Each driver's EN/OCD pins form one fault node (pull-up + 5.6nF); a fault disables both bridges of that driver and is readable on its EN_FAULT GPIO.
+- Logic power: a 5 V LM5164 buck (about 320 kHz, 1 A) from MAIN_IN, set to 5.3 V so the rail still has at least 4.5 V behind the output diodes, feeds the system 5 V rail (diode-OR-ed with USB 5 V, so USB-only bench configuration works) and, separately, the optional ESP module. 3.3 V comes from an AP2112K LDO off the 5 V rail. The 5 V DOUT buffer is only guaranteed on main power; on USB-only power the rail can sag below the buffer's 4.5 V minimum.
+- Supply voltage monitoring: each VS rail is divided by about 17 (100K/6.2K) into an RP2040 ADC pin (52 V reads 3.0 V). A 10k + 10nF filter after each divider limits injection into the ADC pins while 3.3 V is still starting.
 
-### Driver Configuration
-- Each driver has separate input - jumper available to link input rails
-- Output side presents source voltage and ground for independent channels
+### Schematic structure
+- **Top sheet** (`SmartishFairy.kicad_sch`): external connectors (outputs, Data_In/Out, Main_In, USB-C), mounting holes, the level shifters / buffers (74LVC2G17 for DIN/CLK in, 74AHCT1G125 for DOUT out), the USB ESD array, the ESP sockets (D1 mini and the 3-pin header) and the sheet symbols.
+- **Power** (`power.kicad_sch`): input power management - MAIN_IN diode-OR, TVS, PTC, pass-through diode, boost module socket, 5 V logic buck, USB/5 V OR-ing, 3.3 V LDO, HVBUS sense, DAC/expander, test pads.
+- **Controller** (`controler.kicad_sch`): RP2040, flash, crystal, SWD, UART, status LEDs, boot button.
+- **Driver1-3** (`driver.kicad_sch`, shared): L6226Q bridge, the buck module socket (with the link-plug bypass), and that driver's VS sense divider and test pad.
 
-### Pin Requirements
-- 12 output pins (for driving the L6226QTR controllers)
-- 8 configuration pins
-- 3 SPI pins (possibly 4 if chip select is needed)
-- Based on the RP2040 microcontroller
+### Plug-in converter modules (`modules/`)
+The boost and the per-driver buck are separate small boards with their own KiCad projects (schematics only so far; the module PCBs are not drawn yet). Each stands on its edge and plugs into a vertical 2.54 mm socket on the main board through a right-angle male header:
+
+| Module | Project | Socket | Pins |
+|--------|---------|--------|------|
+| Boost (XL6019E1, MAIN_IN -> HVBUS) | `modules/boost` | J19, 1x11 | 1 MAIN_IN, 2 GND, 3 HVBUS, 4 GND, 5 BOOST_EN, 6 DAC0, 7 ID_BOOST, 8 GND, 9 HVBUS, 10 GND, 11 MAIN_IN |
+| Per-driver buck (LM5164, HVBUS -> VS) | `modules/buck` | J20 / J21 / J22, 1x9 | 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND |
+
+Both pinouts are mirror-symmetric, so a module plugged in backwards only swaps its enable and ID pins (the enable then sits high and the strap shorts the expander output to GND through the module) and never puts a high voltage on a control pin. Two or three pins carry each power rail; the VS and HVBUS bulk capacitors stay on the main board. Mind the module height under the ESP module.
+
+### Build variants (default population)
+The **default build is the simple one**: pass-through diode D25 plus a link plug in each driver socket (pins 2-3 or 7-8) joining HVBUS to VS1-VS3, with all three drivers sharing the MAIN_IN voltage (24-36 V with the default TVS; up to 50 V with the TVS removed) and no modules plugged in.
+
+| Variant | Fit | Do not fit |
+|---------|-----|------------|
+| Default (shared voltage) | D25 and a link plug in each driver socket | no modules |
+| Per-driver voltage | a buck module in that driver's socket (J20 = driver 1, J21 = 2, J22 = 3) | that driver's link plug - never both |
+| 12 V mode (low-power) | a boost module in J19; MAIN_IN <= ~24 V | - |
+
+
+The driver sheet is shared by the three drivers, so the buck socket is one symbol with three references (J20/J21/J22). HVBUS and VS are adjacent on the socket (pins 2-3 and 7-8), so a two-pin link plug bridges them.
+
+### Optional ESP32 / WLED module
+A Wemos D1 mini (generic pinout) pair of 1x8 sockets, with the module stacked above the board (low parts can sit underneath; allow roughly 8 mm of clearance), plus a 3-pin header (5V / DATA / GND) for any other module. External-antenna module variants avoid any WiFi keep-out concern.
+- **Power:** from the module's 5V pin, from the main-power buck only (not USB). Flash it through its own USB. Its 3V3 pin is not connected.
+- **Data:** the module shares the board's data-in pins, on the assumption that no external data source is connected when it is fitted. A single-wire stream (WS2812 timing) from the 3-pin header DATA pin or D7 goes through the same buffer as Data_In. The full SPI link uses the RP2040's SPI0 slave pins with no extra components: D5 SCK -> CLK (GPIO18), D7 MOSI -> DIN (GPIO16), D6 MISO <- DOUT (GPIO19), D8 CS -> ESP_CS (GPIO17). The D1 mini clock and data lines are 3.3 V: they connect to the buffered DIN/CLK nodes through 330R resistors (R94/R95), so the ESP overrides external data while it drives and never sees the 5 V Data_In levels. The 3-pin header DATA pin joins the 5V-tolerant input ahead of the buffer. Leave GPIO17 without a pull-up: an ESP8266 D8 must be low at boot.
+
+### Data Interface
+- Data_In / Data_Out terminals carry GND, CLK, DIN/DOUT and V+ (MAIN_IN, passed through). DIN and CLK are buffered into the 3.3V domain (74LVC2G17, 5V-tolerant inputs); DOUT is buffered up to 5V (74AHCT1G125) from the 5 V rail. CLK is input-only and is passed through to Data_Out.
+- USB D+/D- are protected by a USBLC6-2SC6 ESD array.
+
+### Pin Allocation (RP2040)
+| GPIO | Function |
+|------|----------|
+| 0, 1 | UART TX/RX (debug header) |
+| 2-13 | CH0-CH11 driver inputs. Each bridge's IN1/IN2 are an even/odd pair so they share a PWM slice (CH0/CH1 are on GPIO12/13) |
+| 14, 15, 23 | EN_FAULT1-3 (one per L6226; open-drain style - the board pulls up, firmware drives low to disable, reads low as a fault) |
+| 16, 17, 18, 19 | SPI0 pins: DIN (MOSI), ESP_CS, CLK (SCK), DOUT (MISO) |
+| 20-22 | Status LEDs: PWR, DATA, FAULT (left to right on the board) |
+| 26-28 | VS1-VS3 voltage sense (ADC0-2) |
+| 24, 25 | I2C0 SDA/SCL (DAC and expander) |
+| 29 | HV_SENSE - HVBUS voltage (ADC3) |
+
+### Test pads
+VS1-VS3, HVBUS, MAIN_IN, ESP_5V, +5V, +3V3 and two GND pads.
+
+## Configuration
+There are no DIP switches. Settings (output modes and input mode below) are stored in flash and changed over the USB-C port (USB serial console), and a BOOT/SETUP push button is fitted on the QSPI chip-select line (hold it while resetting or powering up to enter the USB bootloader; the firmware can also read it as a user button, using the standard Pico-SDK BOOTSEL technique, to step through presets with the status LEDs showing the selection).
 
 ## Operating Modes
 
@@ -49,36 +103,25 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 ## Installation and Setup
 
 ### Hardware Requirements
-- RP2040-based board (such as Raspberry Pi Pico)
-- 3 × L6226QTR dual channel motor drivers
-- Appropriate power supply (rated for your fairy lights, up to 50V)
+- The SmartishFairy board (RP2040 + 3 x L6226QTR dual full-bridge drivers)
+- Appropriate power supply (rated for your fairy lights, up to 36V on the default build, 50V with the TVS removed)
 - Connecting wires/jumpers
 - Fairy light strings (compatible with the voltage of your setup)
 
 ### Wiring
-1. Connect the RP2040 to the L6226QTR drivers according to the pin mapping in the firmware
-2. Set configuration jumpers according to your desired operating mode
-3. Connect the power supply to the input rails
-4. Connect fairy lights to the output channels
+1. Check which build variant your board is (see Build variants) and, for per-driver buck builds, that each driver's voltage is at or below the string's rating.
+2. Connect the main power supply (12-36 V on the default build) to Data_In pin 4 or to the Main_In terminal, with its ground, **before** switching it on at the wall.
+3. Connect the fairy-light strings to the output terminals.
+4. Connect USB-C and set the operating modes (see Configuration).
 
-For detailed wiring diagrams, refer to the `docs/wiring.md` file in this repository.
+Wiring diagrams have not been written yet.
 
-## Firmware Setup
-
-### Prerequisites
-- C/C++ development environment for RP2040
-- Raspberry Pi Pico SDK
-- USB cable for programming
-
-### Installation Steps
-1. Clone this repository
-   ```
-   git clone https://github.com/JeremyPoulter/SmartishFairy.git
-   ```
-2. Configure the firmware based on your setup
-3. Compile and flash to the RP2040 board
-
-For detailed firmware instructions, see `docs/firmware.md`.
+## Firmware
+The firmware is **not part of this repository yet** - it currently holds the hardware design only. The hardware expects firmware that:
+- probes I2C for the DAC/expander and, if present, reads the build straps (PCA9538 inputs) to learn which converter blocks are fitted;
+- keeps every converter disabled until the DAC (MCP4728) has been set to a safe code, then enables and trims it from the VS/HVBUS ADC readings;
+- uses the GPIO map above (SPI0 slave on GPIO16-19, I2C0 on GPIO24/25, ADC0-3 for VS1-3 and HVBUS);
+- stores its configuration in flash and exposes it over USB serial.
 
 ## Usage Examples
 
@@ -107,9 +150,11 @@ For direct control of individual channels:
 ## Resources
 - [RP2040 Hardware Design Guide](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf)
 - [L6226QTR Datasheet](https://www.st.com/resource/en/datasheet/l6226q.pdf)
+- [LMR16006 Datasheet](https://www.ti.com/lit/ds/symlink/lmr16006.pdf)
 
 ## Contributing
 Contributions to the SmartishFairy project are welcome! Please feel free to submit pull requests or open issues for bugs, questions, or feature requests.
 
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details.
+
