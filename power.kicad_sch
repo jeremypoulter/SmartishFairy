@@ -3690,7 +3690,7 @@
 		)
 		(uuid "7cb24c3f-1f1b-4fa0-94bb-596ab55c5fd8")
 	)
-	(text "MAIN_IN (12-50 V) = Data_In pin 4 or Main_In terminal, diode-OR-ed (reverse-polarity protection).\nTVS (SMBJ36A) is fitted by default: standoff 36 V, clamps ~58 V, so the default build supports MAIN_IN up to 36 V. For 12-24 V builds a lower-voltage TVS (SMBJ28A) can replace it;\nfor strings above 36 V leave it off (no TVS can protect the 60 V-rated parts above ~36 V).\nF1 (PTC rated >= 60 V; choose the part and check its fault-current rating) protects the Data_Out pin 4 pass-through.\nHVBUS = MAIN_IN through SS310 (pass-through) and/or a plug-in boost module. Each driver sheet takes HVBUS and makes VS either with a plug-in\nLM5164 buck module (set by the DAC) or with the 0R bypass link - never both. DEFAULT POPULATION: pass-through + bypass links, no modules plugged in."
+	(text "MAIN_IN (12-50 V) = Data_In pin 4 or Main_In terminal, diode-OR-ed (reverse-polarity protection).\nTVS (SMBJ36A) is fitted by default: standoff 36 V, clamps ~58 V, so the default build supports MAIN_IN up to 36 V. For 12-24 V builds a lower-voltage TVS (SMBJ28A) can replace it;\nfor strings above 36 V leave it off (no TVS can protect the 60 V-rated parts above ~36 V).\nF1 (PTC rated >= 60 V; choose the part and check its fault-current rating) protects the Data_Out pin 4 pass-through.\nHVBUS = MAIN_IN through SS310 (pass-through) and/or a plug-in boost module. Each driver sheet takes HVBUS and makes VS either with a plug-in\nLM5164 buck module (set by the DAC) or with a link plug across the socket pins (bypass) - never both. DEFAULT POPULATION: pass-through + link plugs, no modules plugged in."
 		(exclude_from_sim no)
 		(at 31.75 43.18 0)
 		(effects
@@ -13234,7 +13234,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ddeb1451-fd06-42f1-a5fa-ff9d41ce5f73")
+		(uuid "556a84c5-d261-4cb2-92ce-abef92886ffc")
 		(property "Reference" "J19"
 			(at 50.8 259.08 0)
 			(show_name no)
@@ -13289,37 +13289,37 @@
 			)
 		)
 		(pin "1"
-			(uuid "b6db4ca0-567e-4cf1-8687-8c9b7ca4a928")
+			(uuid "c31a3270-a958-48dd-9848-2fc90f638e72")
 		)
 		(pin "2"
-			(uuid "dbc56568-7a5b-48db-8d32-8431760bdd17")
+			(uuid "086bade0-5ee5-43d9-95b9-350b0b73880b")
 		)
 		(pin "3"
-			(uuid "059a695f-bb1e-4753-9776-3cb49836ff16")
+			(uuid "7397ae92-bf7c-4332-b6e6-52c7a3e303ca")
 		)
 		(pin "4"
-			(uuid "10c4786d-863a-459f-81a2-7266745d7db4")
+			(uuid "203ffcbf-d189-4797-8c60-775fbd4f3df8")
 		)
 		(pin "5"
-			(uuid "ae94d50f-a757-4144-b8ac-2ea527611451")
+			(uuid "5ecf6acc-88fe-4dc3-a12e-348dd00b913d")
 		)
 		(pin "6"
-			(uuid "4d12b126-3a43-4590-87f2-fbd07411479b")
+			(uuid "f04f483a-e8fe-4a63-8dcb-7e7d147af003")
 		)
 		(pin "7"
-			(uuid "b60acd2b-19b6-4768-b5e8-f1df01e14a99")
+			(uuid "3cddae91-8e4c-4022-a3d0-6303e4f9ec00")
 		)
 		(pin "8"
-			(uuid "008172de-a3d1-4ef4-9e83-148e6ac52486")
+			(uuid "42bf3e0b-83e6-44d5-8413-f2ff87511c12")
 		)
 		(pin "9"
-			(uuid "a0564d75-439e-4290-877f-1451ade8cff4")
+			(uuid "312be871-0f20-4c56-9a38-2ac52693b93f")
 		)
 		(pin "10"
-			(uuid "5a04c65d-c8d8-4646-84ee-fa258c2528b6")
+			(uuid "e779961c-dcbb-42f1-9ed0-327de54695c0")
 		)
 		(pin "11"
-			(uuid "464766cc-6f69-4c5d-a22c-566b8bf0622d")
+			(uuid "28055af6-2139-4ac1-8b1f-0487a73e98a1")
 		)
 		(instances
 			(project "SmartishFairy"
@@ -13338,7 +13338,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "50cec68d-2838-40dd-b256-d96573413b2d")
+		(uuid "f4d63710-3f78-4390-bc35-303289c4858e")
 	)
 	(label "MAIN_IN"
 		(at 58.42 250.19 0)
@@ -13348,7 +13348,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "405f8617-9606-4748-a739-bf782cb254c9")
+		(uuid "caa86899-5886-4585-a6f4-70f4ecb9f0df")
 	)
 	(wire
 		(pts
@@ -13358,7 +13358,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "422eb85e-e501-475b-84dd-a493fbbe4950")
+		(uuid "f5c310b3-9fd6-42e5-9acd-277bfc0aa7bd")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13370,7 +13370,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3ec18098-7ab7-47b2-a1e3-a92187e51442")
+		(uuid "2044651a-94e2-416a-b5b7-20d43b9bfe2b")
 		(property "Reference" "#PWR0981"
 			(at 60.96 251.46 0)
 			(show_name no)
@@ -13426,7 +13426,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eabd2646-dcba-4f90-b9c9-06bc28a2c52a")
+			(uuid "6762926f-9418-4b04-8dec-c15359dcfdfc")
 		)
 		(instances
 			(project "SmartishFairy"
@@ -13445,7 +13445,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4b910939-6b86-4c71-b726-6415f67c4e06")
+		(uuid "e48fbba3-de34-479d-98e7-d34d6c4d2af8")
 	)
 	(label "HVBUS"
 		(at 58.42 255.27 0)
@@ -13455,7 +13455,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4ab74946-5051-4255-b4ab-7ee65ca6dfb2")
+		(uuid "c895d772-0b94-44a5-9f58-19d78dd1bcd0")
 	)
 	(wire
 		(pts
@@ -13465,7 +13465,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8a58950a-68f0-433d-9afe-546401a750f9")
+		(uuid "38efb5a6-b050-414d-a685-a4bf07ff3cce")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13477,7 +13477,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7c9e86fd-47ff-4a25-92e9-4ac5c4982afb")
+		(uuid "2c0cbeb1-e24a-4cf3-bac4-ce2cfce3d7d2")
 		(property "Reference" "#PWR0982"
 			(at 60.96 256.54 0)
 			(show_name no)
@@ -13533,7 +13533,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c81a5586-0aff-45fe-844e-2fdc8f9fd582")
+			(uuid "a152391f-43ba-4888-b0f1-a7f43336a9e7")
 		)
 		(instances
 			(project "SmartishFairy"
@@ -13552,7 +13552,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8bbdc34c-53a9-4ea5-9d6c-b28c49f17535")
+		(uuid "47c8f80c-31df-4819-959f-e06280de9fae")
 	)
 	(label "BOOST_EN"
 		(at 58.42 260.35 0)
@@ -13562,7 +13562,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b2e9e3af-fd8f-4058-afc9-5538fa271d83")
+		(uuid "99f26cad-8ed9-4c4e-98e8-d38f7e7169a0")
 	)
 	(wire
 		(pts
@@ -13572,7 +13572,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4377b311-2327-49c0-8e16-4a4c8a35a0df")
+		(uuid "8526fdbe-0c3f-4842-87a5-0212ba9d4ef9")
 	)
 	(label "DAC0"
 		(at 58.42 262.89 0)
@@ -13582,7 +13582,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fb74ca32-d1e7-4f0c-b73f-2f708f47987f")
+		(uuid "e7f690de-1e8f-468f-a76a-8454fb218be9")
 	)
 	(wire
 		(pts
@@ -13592,7 +13592,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "796e3eeb-028b-47cb-a891-290880e34e1e")
+		(uuid "e2548404-d16b-4e09-b5b2-7132099826a1")
 	)
 	(label "ID_BOOST"
 		(at 58.42 265.43 0)
@@ -13602,7 +13602,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6e5cc8b9-dca6-4950-a1cc-f3d76f9e7fcc")
+		(uuid "55436fd6-68c5-4494-babc-4e65ca2a7f0b")
 	)
 	(wire
 		(pts
@@ -13612,7 +13612,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "720fdbc5-84ce-4cc7-9a73-e4c30978f583")
+		(uuid "d9d14f99-8eda-4586-8034-1050593be367")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13624,7 +13624,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3e949f6c-16ce-45ff-8ae1-b8d7050d8f6a")
+		(uuid "4d91ed94-86a3-4a99-accf-133c6912dc1f")
 		(property "Reference" "#PWR0983"
 			(at 60.96 266.7 0)
 			(show_name no)
@@ -13680,7 +13680,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f06de4ce-c592-487d-9d7e-33a4d03a1655")
+			(uuid "eba19202-973f-4286-a778-1d4515b5d5a6")
 		)
 		(instances
 			(project "SmartishFairy"
@@ -13699,7 +13699,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dad0c1aa-2d81-48f9-a967-b729c20ac123")
+		(uuid "e9554c6b-463a-462f-a541-2158a0d340aa")
 	)
 	(label "HVBUS"
 		(at 58.42 270.51 0)
@@ -13709,7 +13709,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c25a15c5-6d15-40d5-8803-8742f8c8b74d")
+		(uuid "a0aa0498-3621-4295-a619-d934274f307f")
 	)
 	(wire
 		(pts
@@ -13719,7 +13719,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b381c4b-3398-4397-b720-e0cdd49e9478")
+		(uuid "e6ffa146-b3e5-4568-aaa0-963ee4738f33")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13731,7 +13731,7 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "228ba54c-989d-4185-9af6-6a412026b972")
+		(uuid "82ba619c-e662-42d6-89cd-6b07e4757505")
 		(property "Reference" "#PWR0984"
 			(at 60.96 271.78 0)
 			(show_name no)
@@ -13787,7 +13787,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b31a48d-5762-4b3e-8a89-552e143fa794")
+			(uuid "e333bac0-4430-464b-bec9-04395d20050b")
 		)
 		(instances
 			(project "SmartishFairy"
@@ -13806,7 +13806,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "400fa701-ecab-4c79-aa67-9ee38b67218c")
+		(uuid "0c886a82-bc54-467b-abc3-e0052a9e2035")
 	)
 	(label "MAIN_IN"
 		(at 58.42 275.59 0)
@@ -13816,7 +13816,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "045b9e82-ecc4-401f-80a3-7ace0b160cba")
+		(uuid "94a77a07-eceb-471e-b057-fcf29052a39c")
 	)
 	(text "Plug-in boost module socket (12 V mode, modules/boost): XL6019E1 + L, D, caps and FB network are on the module.\nPins: 1 MAIN_IN, 2 GND, 3 HVBUS, 4 GND, 5 BOOST_EN, 6 DAC0, 7 ID_BOOST, 8 GND, 9 HVBUS, 10 GND, 11 MAIN_IN (mirror-symmetric: a reversed module only swaps EN and ID).\nFit it only when MAIN_IN <= ~24 V. With no module plugged in, ID_BOOST is pulled up by R84 and the firmware reads \"not fitted\"."
 		(exclude_from_sim no)
@@ -13827,6 +13827,6 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a78e674c-1044-4edb-8920-433aa33a9aa5")
+		(uuid "0dd9b6ff-70f7-4d24-9a11-e92523d23eba")
 	)
 )
