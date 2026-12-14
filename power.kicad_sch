@@ -3679,7 +3679,7 @@
 		)
 		(uuid "1f1dac5e-f9a5-48c3-81fb-e59ad439d915")
 	)
-	(text "U13/U14 (MCP4728 + PCA9538, I2C) control and identify the plug-in boost and per-driver buck modules (modules/). They are fitted on every build; with no module plugged in the ID straps read \"not fitted\".\nMCP4728: internal 2.048 V ref x2 gain, VDD = 3.3 V so outputs saturate near 3.3 V - keep codes <= 3.2 V.\nEEPROM power-up defaults: DAC1-3 = max code (lowest VS); DAC0 (boost) = 0 V so nothing is injected into the boost FB while MAIN_IN is absent (USB-only).\nPCA9538: IO0-3 enables (10k pull-downs keep every converter off at power-up), IO4-7 read the build straps (0R to GND = block fitted, 100k pull-up otherwise)."
+	(text "U13/U14 (MCP4728 + PCA9538, I2C) control and identify the plug-in boost and per-driver buck modules (modules/). They are fitted on every build; with no module plugged in the ID straps read \"not fitted\".\nMCP4728: internal 2.048 V ref x2 gain, VDD = 3.3 V so outputs saturate near 3.3 V - keep codes <= 3.2 V.\nEEPROM power-up defaults: DAC1-3 = max code (lowest VS); DAC0 (boost) = 0 V so nothing is injected into the boost FB while MAIN_IN is absent (USB-only).\nPCA9538: IO0-3 enables (10k pull-downs keep every converter off at power-up), IO4-7 read the build straps (0R to GND = module fitted, 100k pull-up otherwise). Driver sockets: a buck module reads 0; the link plug (modules/link) ties ID to BUCK_EN/DAC through 1k, so ID follows the DAC (high at the default code, low at 0 V); an empty socket always reads 1."
 		(exclude_from_sim no)
 		(at 251.46 46.99 0)
 		(effects

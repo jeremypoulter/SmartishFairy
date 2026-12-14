@@ -6998,7 +6998,7 @@
 			)
 		)
 	)
-	(text "Plug-in per-driver buck module socket (modules/buck, LM5164): HVBUS -> VS, set by the DAC (VS = 24..50.5 V).\nPins: 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND (mirror-symmetric: a reversed module only swaps EN and ID).\nWith no module, fit a link plug across pins 2-3 (or 7-8) to pass HVBUS through to VS. The module occupies the same pins, so plug and module cannot both be fitted."
+	(text "Plug-in per-driver buck module socket (modules/buck, LM5164): HVBUS -> VS, set by the DAC (VS = 24..50.5 V).\nPins: 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND (mirror-symmetric: a reversed module only swaps EN and ID).\nWith no module, plug in the link plug (modules/link): it bridges pins 2-3 and 7-8 (HVBUS -> VS) and joins BUCK_EN, ID_BUCK and DAC through 1k so the MCU can tell link / module / empty. The module and the link plug occupy the same pins, so they cannot both be fitted."
 		(exclude_from_sim no)
 		(at 122 197 0)
 		(effects

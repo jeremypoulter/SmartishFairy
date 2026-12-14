@@ -18,7 +18,7 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 ### Power and Output
 - **Single main input, 12-50 V DC** (`MAIN_IN`): Data_In pin 4 (V+ over the lighting-control cable) or the Main_In terminal, diode-OR-ed for reverse-polarity protection. Data_Out pin 4 passes the input power on through a 3A PTC fuse. An SMBJ36A TVS is fitted by default (36 V standoff, ~58 V clamp), which is what limits the default build to 36 V; swap in an SMBJ28A for 12-24 V builds, or leave it off for MAIN_IN above 36 V (no TVS can protect the 60 V-rated parts above about 36 V, so that is at your own risk), and connect the supply to the board before plugging it into the wall.
 - **High-voltage bus (`HVBUS`)** feeds the per-driver supplies. Build options: **pass-through** (SS310 from MAIN_IN: MAIN_IN is already the string voltage, 24-50 V) and/or a plug-in **boost module** for a "12 V mode" (XL6019E1, software-set 26-50 V, about 30 W from 12 V, MAIN_IN <= ~24 V on boost builds (a boost cannot output less than its input minus the diode drop, and the XL6019E1 VIN absolute maximum is 45 V); the diode must be >= 60 V).
-- **Per-driver supply** (a socket in each driver sheet): either a plug-in **software-set LM5164 buck module** (HVBUS -> VSn, about 24-50 V, 1 A each) or a **link plug** across the socket's HVBUS and VS pins (shared voltage). Use one or the other for each driver: the link plug and the module occupy the same socket pins, so they cannot both be fitted.
+- **Per-driver supply** (a socket in each driver sheet): either a plug-in **software-set LM5164 buck module** (HVBUS -> VSn, about 24-50 V, 1 A each) or the **link plug** (`modules/link`, a tiny passive board) that bridges the socket's HVBUS and VS pins (shared voltage). Use one or the other for each driver: the link plug and the module occupy the same socket pins, so they cannot both be fitted.
 - **Software control (for the plug-in modules):** an I2C DAC (MCP4728, one channel per converter) injects current into each converter's feedback pin; the ADC reads VS1-VS3 and HVBUS back so the firmware can trim to the exact voltage. Every converter enable has a pull-down, so nothing runs until the firmware has set the DAC. Set the DAC's EEPROM power-up values to the maximum code (lowest voltage) for the three bucks and to 0 V for the boost, so nothing is injected into the boost feedback pin while MAIN_IN is absent (USB-only). The DAC is powered from 3.3 V, so keep codes at or below 3.2 V. Keep each driver's VSn at least about 8 V below HVBUS: the buck's ripple injection depends on that headroom.
 - **DAC and expander are fitted on every build:** U13 (MCP4728) and U14 (PCA9538) with their I2C and strap pull-ups (R82-R87) and decoupling (C68/C69) cost about $2-3 per board and let one firmware cope with any combination of modules. With no module plugged in, the ID straps simply read "not fitted".
 - **Build straps:** the I2C expander (PCA9538) drives the module enables and reads one strap per module socket (boost, buck 1-3): the module ties its ID pin to GND, and a 100K pull-up on the main board reads high when the socket is empty. One firmware therefore adapts to whatever is plugged in.
@@ -31,7 +31,7 @@ SmartishFairy is a smart controller for inexpensive consumer fairy lights that p
 - **Top sheet** (`SmartishFairy.kicad_sch`): external connectors (outputs, Data_In/Out, Main_In, USB-C), mounting holes, the level shifters / buffers (74LVC2G17 for DIN/CLK in, 74AHCT1G125 for DOUT out), the USB ESD array, the ESP sockets (D1 mini and the 3-pin header) and the sheet symbols.
 - **Power** (`power.kicad_sch`): input power management - MAIN_IN diode-OR, TVS, PTC, pass-through diode, boost module socket, 5 V logic buck, USB/5 V OR-ing, 3.3 V LDO, HVBUS sense, DAC/expander, test pads.
 - **Controller** (`controler.kicad_sch`): RP2040, flash, crystal, SWD, UART, status LEDs, boot button.
-- **Driver1-3** (`driver.kicad_sch`, shared): L6226Q bridge, the buck module socket (with the link-plug bypass), and that driver's VS sense divider and test pad.
+- **Driver1-3** (`driver.kicad_sch`, shared): L6226Q bridge, the buck module / link plug socket, and that driver's VS sense divider and test pad.
 
 ### Plug-in converter modules (`modules/`)
 The boost and the per-driver buck are separate small boards with their own KiCad projects (schematics only so far; the module PCBs are not drawn yet). Each stands on its edge and plugs into a vertical 2.54 mm socket on the main board through a right-angle male header:
@@ -40,11 +40,12 @@ The boost and the per-driver buck are separate small boards with their own KiCad
 |--------|---------|--------|------|
 | Boost (XL6019E1, MAIN_IN -> HVBUS) | `modules/boost` | J19, 1x11 | 1 MAIN_IN, 2 GND, 3 HVBUS, 4 GND, 5 BOOST_EN, 6 DAC0, 7 ID_BOOST, 8 GND, 9 HVBUS, 10 GND, 11 MAIN_IN |
 | Per-driver buck (LM5164, HVBUS -> VS) | `modules/buck` | J20 / J21 / J22, 1x9 | 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND |
+| Link plug (HVBUS -> VS bypass, passive) | `modules/link` | same J20 / J21 / J22 socket | 2, 3, 7, 8 bridged; 4 and 6 tied together and joined to 5 (DAC) through 1k; 1 and 9 not connected |
 
 Both pinouts are mirror-symmetric, so a module plugged in backwards only swaps its enable and ID pins (the enable then sits high and the strap shorts the expander output to GND through the module) and never puts a high voltage on a control pin. Two or three pins carry each power rail; the VS and HVBUS bulk capacitors stay on the main board. Mind the module height under the ESP module.
 
 ### Build variants (default population)
-The **default build is the simple one**: pass-through diode D25 plus a link plug in each driver socket (pins 2-3 or 7-8) joining HVBUS to VS1-VS3, with all three drivers sharing the MAIN_IN voltage (24-36 V with the default TVS; up to 50 V with the TVS removed) and no modules plugged in.
+The **default build is the simple one**: pass-through diode D25 plus a link plug in each driver socket (`modules/link`; bridges pins 2-3 and 7-8) joining HVBUS to VS1-VS3, with all three drivers sharing the MAIN_IN voltage (24-36 V with the default TVS; up to 50 V with the TVS removed) and no modules plugged in.
 
 | Variant | Fit | Do not fit |
 |---------|-----|------------|
@@ -53,7 +54,17 @@ The **default build is the simple one**: pass-through diode D25 plus a link plug
 | 12 V mode (low-power) | a boost module in J19; MAIN_IN <= ~24 V | - |
 
 
-The driver sheet is shared by the three drivers, so the buck socket is one symbol with three references (J20/J21/J22). HVBUS and VS are adjacent on the socket (pins 2-3 and 7-8), so a two-pin link plug bridges them.
+The driver sheet is shared by the three drivers, so the buck socket is one symbol with three references (J20/J21/J22). HVBUS and VS are adjacent on the socket (pins 2-3 and 7-8), so the link plug can bridge them with plain traces.
+
+### Detecting what is in each driver socket
+The link plug is symmetric (a reversed plug is identical) and joins BUCK_EN (4) and ID_BUCK (6) to the DAC pin (5) through R1 (1k). On the main board BUCK_ENn has a 10k pull-down (expander IO0-3 as inputs at power-up) and ID_BUCKn a 100k pull-up (expander IO4-7). Each socket is probed once at start-up, before any converter is enabled:
+
+| Step | Empty | Link plug | Buck module |
+|------|-------|-----------|-------------|
+| 1. DAC at its power-up default (max code, ~3.2 V), BUCK_EN an input, read ID | 1 (pull-up) | 1 (~2.9 V) | 0 (module ties ID to GND) |
+| 2. Only if step 1 read 1: set that DAC channel to 0 V, read ID | 1 | 0 | n/a - never lower the DAC with a module fitted (VS would rise to ~50 V) |
+
+Both pins are only ever read as inputs during the probe, so nothing is enabled, and even if BUCK_EN were driven while a plug is fitted the 1k limits the current to a few mA. Restore the DAC to its safe code after probing.
 
 ### Optional ESP32 / WLED module
 A Wemos D1 mini (generic pinout) pair of 1x8 sockets, with the module stacked above the board (low parts can sit underneath; allow roughly 8 mm of clearance), plus a 3-pin header (5V / DATA / GND) for any other module. External-antenna module variants avoid any WiFi keep-out concern.
@@ -118,7 +129,7 @@ Wiring diagrams have not been written yet.
 
 ## Firmware
 The firmware is **not part of this repository yet** - it currently holds the hardware design only. The hardware expects firmware that:
-- probes I2C for the DAC/expander and, if present, reads the build straps (PCA9538 inputs) to learn which converter blocks are fitted;
+- probes I2C for the DAC/expander and, if present, reads the build straps (PCA9538 inputs) to learn which converter blocks are fitted, including the link-plug / buck-module / empty probe described above for each driver socket;
 - keeps every converter disabled until the DAC (MCP4728) has been set to a safe code, then enables and trims it from the VS/HVBUS ADC readings;
 - uses the GPIO map above (SPI0 slave on GPIO16-19, I2C0 on GPIO24/25, ADC0-3 for VS1-3 and HVBUS);
 - stores its configuration in flash and exposes it over USB serial.
