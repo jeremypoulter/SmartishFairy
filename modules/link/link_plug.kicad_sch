@@ -614,9 +614,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Link plug for SmartishFairy per-driver supply sockets (modules/buck pinout).  No active parts.\nHeader J1 (right-angle male 2.54 mm, plugs into the same 1x9 socket as the buck module): 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND.\nPins 2,3,7,8 are bridged: HVBUS is passed through to VS (shared supply voltage).  Pins 4 and 6 are tied together and joined to the DAC pin (5) through R1 (1k), so the plug is symmetric (a reversed plug is identical).\nDetection by the MCU (default DAC code = 3.2 V, BUCK_EN input with its 10k pull-down, ID_BUCK input with its 100k pull-up):  DAC high: empty = 1, link plug = 1 (about 2.9 V), buck module = 0 (module ties ID to GND).\nOnly if the DAC-high read was 1, set the DAC to 0 V and read again: empty = 1, link plug = 0.  Never lower the DAC while a module is fitted (VS would rise to 50 V).\nGND pins 1 and 9 are not connected on the plug."
+	(text "Link plug for SmartishFairy per-driver supply sockets (modules/buck pinout).  No\n  active parts.\nHeader J1 (right-angle male 2.54 mm, plugs into the same 1x9 socket as the buck\n  module): 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9\n  GND.\nPins 2,3,7,8 are bridged: HVBUS is passed through to VS (shared supply voltage).\n  Pins 4 and 6 are tied together and joined to the DAC pin (5) through R1 (1k),\n  so the plug is symmetric (a reversed plug is identical).\nDetection by the MCU (default DAC code = 3.2 V, BUCK_EN input with its 10k\n  pull-down, ID_BUCK input with its 100k pull-up):  DAC high: empty = 1, link\n  plug = 1 (about 2.9 V), buck module = 0 (module ties ID to GND).\nOnly if the DAC-high read was 1, set the DAC to 0 V and read again: empty = 1,\n  link plug = 0.  Never lower the DAC while a module is fitted (VS would rise to\n  50 V).\nGND pins 1 and 9 are not connected on the plug."
 		(exclude_from_sim no)
-		(at 15.24 88.138 0)
+		(at 15.24 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -634,7 +634,7 @@
 		(uuid "b0f5590b-0002-47d9-8b91-6f96b4a8d6fa")
 	)
 	(label "DAC"
-		(at 64.77 58.42 0)
+		(at 64.77 58.42 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -654,12 +654,12 @@
 		(uuid "439b2387-19cc-48fe-857c-8eb305388f58")
 	)
 	(label "LINK_X"
-		(at 64.77 66.04 0)
+		(at 64.77 66.04 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "5c11607c-2c04-4f6c-842d-b229b62a56db")
 	)
@@ -735,7 +735,7 @@
 		(dnp no)
 		(uuid "4d6f4458-f4d0-4e4f-8329-3166a86ea160")
 		(property "Reference" "R1"
-			(at 67.31 60.96 0)
+			(at 66.97 62.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -745,7 +745,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 67.31 63.5 0)
+			(at 68.87 62.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -815,13 +815,14 @@
 		(dnp no)
 		(uuid "aa1da991-797b-4bc6-ac89-6afa02714629")
 		(property "Reference" "J1"
-			(at 34.29 57.15 0)
+			(at 34.29 49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "Link_Plug"

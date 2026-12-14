@@ -3735,7 +3735,7 @@
 	(text_box "https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf\nhttps://cdn-learn.adafruit.com/assets/assets/000/116/896/original/adafruit_products_FeatherRP2040_sch.png\n"
 		(exclude_from_sim no)
 		(at 24.13 184.15 0)
-		(size 116.84 7.62)
+		(size 133.35 7.62)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7157,7 +7157,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 246.38 149.86 0)
+			(at 243.84 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7858,7 +7858,7 @@
 		(dnp no)
 		(uuid "677faa67-049a-4238-8a84-d1a067357adf")
 		(property "Reference" "Y1"
-			(at 73.406 91.694 90)
+			(at 72.136 105.664 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7868,7 +7868,7 @@
 			)
 		)
 		(property "Value" "ABM8-272-T3"
-			(at 81.28 95.1798 90)
+			(at 72.39 107.88 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8090,6 +8090,7 @@
 		)
 		(property "LCSC" "C97521"
 			(at 246.38 129.54 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8912,25 +8913,23 @@
 		(fields_autoplaced yes)
 		(uuid "a3d2c2e0-bfa7-4e0a-a14b-eecafa946667")
 		(property "Reference" "U1"
-			(at 117.5259 130.81 0)
+			(at 119.5 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "RP2040"
-			(at 117.5259 133.35 0)
+			(at 111.811 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm"
@@ -8968,6 +8967,7 @@
 		)
 		(property "LCSC" "C2040"
 			(at 115.57 86.36 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9905,7 +9905,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 292.1 139.7 0)
+			(at 289.56 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10613,7 +10613,7 @@
 		(fields_autoplaced yes)
 		(uuid "f5c978a7-d989-4a55-ad71-04b61b48cb83")
 		(property "Reference" "J12"
-			(at 132.715 156.21 0)
+			(at 127.6 162.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10623,7 +10623,7 @@
 			)
 		)
 		(property "Value" "Conn_01x04_Pin"
-			(at 132.715 158.75 0)
+			(at 125.7 162.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10768,7 +10768,7 @@
 			)
 		)
 	)
-	(text "R31 (DNF): optional external pull-up of the flash chip select (QSPI_SS) to 3V3.\nNot fitted by default: the RP2040 QSPI_SS pad has its own pull-up, and R21/SW1 (BOOT) only pull it low while pressed.\nFit it only if the flash is seen to glitch during power-up."
+	(text "R31 (DNF): optional external pull-up of the flash chip select (QSPI_SS) to 3V3.\nNot fitted by default: the RP2040 QSPI_SS pad has its own pull-up, and R21/SW1\n  (BOOT) only pull it low while pressed.\nFit it only if the flash is seen to glitch during power-up."
 		(exclude_from_sim no)
 		(at 236.22 157.48 0)
 		(effects

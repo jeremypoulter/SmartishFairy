@@ -1435,7 +1435,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Plug-in per-driver buck module for SmartishFairy (LM5164, HVBUS -> VS, software-set by the DAC injecting current into FB).\nVS = 1.2V x (1 + 499k/15.2k + 499k/60.4k) - Vdac x 499k/60.4k = 24..50.5 V for Vdac = 3.2..0 V.  fSW = VS x 2500 / RON.  Type-3 ripple network R57/C52/C53.\nHeader J1 (right-angle male 2.54 mm, plugs into the 1x9 socket on the main board):\n1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND.  Mirror-symmetric power pins: a reversed module only swaps EN and ID.\nR47 ties ID_BUCK to GND: the main board reads that as \"module fitted\".  HVBUS and VS are adjacent (pins 2-3 and 7-8): without a module, a link plug on those socket pins bypasses HVBUS to VS.\nThe VS bulk capacitor (100 uF) is on the main board."
+	(text "Plug-in per-driver buck module for SmartishFairy (LM5164, HVBUS -> VS,\n  software-set by the DAC injecting current into FB).\nVS = 1.2V x (1 + 499k/15.2k + 499k/60.4k) - Vdac x 499k/60.4k = 24..50.5 V for\n  Vdac = 3.2..0 V.  fSW = VS x 2500 / RON.  Type-3 ripple network R57/C52/C53.\nHeader J1 (right-angle male 2.54 mm, plugs into the 1x9 socket on the main\n  board):\n1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND.\n  Mirror-symmetric power pins: a reversed module only swaps EN and ID.\nR47 ties ID_BUCK to GND: the main board reads that as \"module fitted\".  HVBUS\n  and VS are adjacent (pins 2-3 and 7-8): without a module, a link plug on those\n  socket pins bypasses HVBUS to VS.\nThe VS bulk capacitor (100 uF) is on the main board."
 		(exclude_from_sim no)
 		(at 15.24 137.16 0)
 		(effects
@@ -1546,7 +1546,7 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 69.85) (xy 172.72 72.39)
+			(xy 175.26 69.85) (xy 175.26 72.39)
 		)
 		(stroke
 			(width 0)
@@ -1556,7 +1556,7 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 62.23) (xy 172.72 59.69)
+			(xy 175.26 62.23) (xy 175.26 59.69)
 		)
 		(stroke
 			(width 0)
@@ -1955,7 +1955,7 @@
 		(uuid "2ea51eb0-53f9-4ae1-ad73-ac0d86ced490")
 	)
 	(label "RAM"
-		(at 172.72 59.69 90)
+		(at 175.26 59.69 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1985,7 +1985,7 @@
 		(uuid "518f54ca-dd90-4dcd-a8a4-4080bf05e738")
 	)
 	(label "FB"
-		(at 172.72 72.39 270)
+		(at 175.26 72.39 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2597,7 +2597,7 @@
 		(dnp no)
 		(uuid "77a43d08-547c-4324-a0ae-8f4d79b7e6ef")
 		(property "Reference" "R5"
-			(at 152.4 64.77 0)
+			(at 152.06 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2607,7 +2607,7 @@
 			)
 		)
 		(property "Value" "60.4K"
-			(at 152.4 67.31 0)
+			(at 153.96 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2909,23 +2909,25 @@
 		(dnp no)
 		(uuid "82e17206-7c70-4a7d-9554-f135c43cdb97")
 		(property "Reference" "C1"
-			(at 76.2 48.26 0)
+			(at 71.12 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "4.7uF/100V"
-			(at 76.2 50.8 0)
+			(at 71.12 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
@@ -2978,7 +2980,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 172.72 66.04 0)
+		(at 175.26 66.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2988,7 +2990,7 @@
 		(dnp no)
 		(uuid "86554fad-610e-4f20-99cf-425cb56de3a4")
 		(property "Reference" "C4"
-			(at 175.26 64.77 0)
+			(at 178.76 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2998,7 +3000,7 @@
 			)
 		)
 		(property "Value" "56pF C0G"
-			(at 175.26 67.31 0)
+			(at 180.66 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3008,7 +3010,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 172.72 66.04 0)
+			(at 175.26 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3019,7 +3021,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 66.04 0)
+			(at 175.26 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3030,7 +3032,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 172.72 66.04 0)
+			(at 175.26 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3146,7 +3148,7 @@
 		(dnp no)
 		(uuid "90805f7c-f51e-482f-8b9c-61e0a4978b98")
 		(property "Reference" "R3"
-			(at 137.16 64.77 0)
+			(at 136.82 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3156,7 +3158,7 @@
 			)
 		)
 		(property "Value" "499K"
-			(at 137.16 67.31 0)
+			(at 138.72 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3225,7 +3227,7 @@
 		(dnp no)
 		(uuid "9ab12532-ad7f-470b-a8ba-ce6202800471")
 		(property "Reference" "R4"
-			(at 144.78 64.77 0)
+			(at 144.44 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3235,7 +3237,7 @@
 			)
 		)
 		(property "Value" "15.2K"
-			(at 144.78 67.31 0)
+			(at 146.34 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3315,13 +3317,14 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 76.2 57.15 0)
+			(at 71.12 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -3772,7 +3775,7 @@
 		(dnp no)
 		(uuid "d5bf730e-3de0-4c59-a187-450354b97fcc")
 		(property "Reference" "R6"
-			(at 160.02 64.77 0)
+			(at 159.68 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3782,7 +3785,7 @@
 			)
 		)
 		(property "Value" "150K"
-			(at 160.02 67.31 0)
+			(at 161.58 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3928,7 +3931,7 @@
 		(dnp no)
 		(uuid "ea02e16b-9c34-431a-b639-436f865302a4")
 		(property "Reference" "C3"
-			(at 167.64 64.77 0)
+			(at 168.6 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3938,7 +3941,7 @@
 			)
 		)
 		(property "Value" "3.3nF"
-			(at 167.64 67.31 0)
+			(at 170.5 66.04 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

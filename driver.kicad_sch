@@ -2773,7 +2773,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "D1, C3 and C5 constitute a charge pump circuit, which generates the supply voltage for the\nhigh-side integrated MOSFETs. Due to voltage and current switching at relatively high\nfrequency, these components are connected through short paths in order to minimize\ninduced noise on other circuitries."
+	(text "D1, C3 and C5 constitute a charge pump circuit, which generates the supply\n  voltage for the high-side integrated MOSFETs. Due to voltage and current\n  switching at relatively high frequency, these components are connected through\n  short paths in order to minimize induced noise on other circuitries."
 		(exclude_from_sim no)
 		(at 203.2 41.91 0)
 		(effects
@@ -2787,7 +2787,7 @@
 	(text_box "Implements the EVAL6226QR demonstration board\nhttps://www.st.com/resource/en/application_note/an2758-eval6226qr-demonstration-board-using-a-dual-fullbridge-l6226q-for-motor-control-applications-stmicroelectronics.pdf"
 		(exclude_from_sim no)
 		(at 12.7 246.37 0)
-		(size 163.83 30.48)
+		(size 190.5 30.48)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -3931,25 +3931,23 @@
 		(fields_autoplaced yes)
 		(uuid "060cbc4f-6f64-4015-aa6b-6c713d53adac")
 		(property "Reference" "C1"
-			(at 124.46 118.745 0)
+			(at 124.46 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "5.6nF"
-			(at 124.46 121.285 0)
+			(at 125.73 121.285 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -4197,7 +4195,7 @@
 		(dnp no)
 		(uuid "1211e0bd-5c68-4a95-a36e-b796dc81b364")
 		(property "Reference" "C70"
-			(at 254 59.69 0)
+			(at 255.905 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4207,7 +4205,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 254 62.23 0)
+			(at 255.905 62.865 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4464,7 +4462,7 @@
 		(dnp no)
 		(uuid "1d0550e9-5319-4966-ac55-09302f03d81d")
 		(property "Reference" "R32"
-			(at 226.06 52.07 0)
+			(at 226.695 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4474,7 +4472,7 @@
 			)
 		)
 		(property "Value" "100K"
-			(at 226.06 54.61 0)
+			(at 227.33 55.245 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4721,25 +4719,23 @@
 		(dnp no)
 		(uuid "2ba5e8f7-9e4e-44d5-a125-6595b5b07356")
 		(property "Reference" "C3"
-			(at 171.45 53.975 0)
+			(at 163.83 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10nF/100V"
-			(at 171.45 55.88 0)
+			(at 161.29 56.515 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -4821,7 +4817,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 254 68.58 0)
+			(at 247.65 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5067,7 +5063,7 @@
 		(dnp no)
 		(uuid "5765ddb6-bd87-42ce-96f6-4bc329d9f2ce")
 		(property "Reference" "R88"
-			(at 243.84 55.88 0)
+			(at 241.3 53.975 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5077,7 +5073,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 243.84 58.42 0)
+			(at 239.395 53.975 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5419,25 +5415,23 @@
 		(fields_autoplaced yes)
 		(uuid "68e6af03-1b67-42f7-b58c-02dc9eeb909c")
 		(property "Reference" "R2"
-			(at 139.7 118.745 0)
+			(at 139.7 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "22K"
-			(at 139.7 121.285 0)
+			(at 139.7 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -5780,7 +5774,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 233.68 68.58 0)
+			(at 228.6 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5854,7 +5848,7 @@
 		(dnp no)
 		(uuid "8c367483-81bc-4fa0-b693-d2ce40e7bdfd")
 		(property "Reference" "R33"
-			(at 226.06 59.69 0)
+			(at 226.695 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5864,7 +5858,7 @@
 			)
 		)
 		(property "Value" "6.2K"
-			(at 226.06 62.23 0)
+			(at 226.695 62.865 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6028,7 +6022,7 @@
 		(dnp no)
 		(uuid "970ea9a3-42fc-46de-ba9e-52c00e1846d4")
 		(property "Reference" "C35"
-			(at 233.68 59.69 0)
+			(at 235.585 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6038,7 +6032,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 233.68 62.23 0)
+			(at 236.22 62.865 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6216,7 +6210,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 226.06 68.58 0)
+			(at 219.71 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6301,7 +6295,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 104.14 87.63 0)
+			(at 101.6 88.265 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6588,7 +6582,7 @@
 		(dnp no)
 		(uuid "0d15c61d-3989-4d9f-bbac-879dfda59463")
 		(property "Reference" "J20"
-			(at 152.4 156.21 0)
+			(at 150.495 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6598,7 +6592,7 @@
 			)
 		)
 		(property "Value" "Buck_Module"
-			(at 152.4 184.15 0)
+			(at 150.495 172.085 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6717,7 +6711,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 162.56 151.13 0)
+			(at 158.75 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6944,7 +6938,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 162.56 171.45 0)
+			(at 160.02 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6998,7 +6992,7 @@
 			)
 		)
 	)
-	(text "Plug-in per-driver buck module socket (modules/buck, LM5164): HVBUS -> VS, set by the DAC (VS = 24..50.5 V).\nPins: 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND (mirror-symmetric: a reversed module only swaps EN and ID).\nWith no module, plug in the link plug (modules/link): it bridges pins 2-3 and 7-8 (HVBUS -> VS) and joins BUCK_EN, ID_BUCK and DAC through 1k so the MCU can tell link / module / empty. The module and the link plug occupy the same pins, so they cannot both be fitted."
+	(text "Plug-in per-driver buck module socket (modules/buck, LM5164): HVBUS -> VS, set\n  by the DAC (VS = 24..50.5 V).\nPins: 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND\n  (mirror-symmetric: a reversed module only swaps EN and ID).\nWith no module, plug in the link plug (modules/link): it bridges pins 2-3 and\n  7-8 (HVBUS -> VS) and joins BUCK_EN, ID_BUCK and DAC through 1k so the MCU can\n  tell link / module / empty. The module and the link plug occupy the same pins,\n  so they cannot both be fitted."
 		(exclude_from_sim no)
 		(at 122 197 0)
 		(effects

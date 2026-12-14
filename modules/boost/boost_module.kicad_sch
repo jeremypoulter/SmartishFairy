@@ -1630,7 +1630,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Plug-in 12 V-mode boost module for SmartishFairy (XL6019E1, MAIN_IN -> HVBUS).\nHeader J1 (right-angle male 2.54 mm, plugs into the 1x11 socket on the main board):\n1 MAIN_IN, 2 GND, 3 HVBUS, 4 GND, 5 BOOST_EN, 6 DAC0, 7 ID_BOOST, 8 GND, 9 HVBUS, 10 GND, 11 MAIN_IN.\nThe pinout is mirror-symmetric (power pins and GND match end to end), so a reversed module only swaps EN and ID.\nR5 ties ID_BOOST to GND: the main board reads that as \"module fitted\".\nHVBUS bulk capacitors (C65/C66) are on the main board."
+	(text "Plug-in 12 V-mode boost module for SmartishFairy (XL6019E1, MAIN_IN -> HVBUS).\nHeader J1 (right-angle male 2.54 mm, plugs into the 1x11 socket on the main\n  board):\n1 MAIN_IN, 2 GND, 3 HVBUS, 4 GND, 5 BOOST_EN, 6 DAC0, 7 ID_BOOST, 8 GND, 9\n  HVBUS, 10 GND, 11 MAIN_IN.\nThe pinout is mirror-symmetric (power pins and GND match end to end), so a\n  reversed module only swaps EN and ID.\nR5 ties ID_BOOST to GND: the main board reads that as \"module fitted\".\nHVBUS bulk capacitors (C65/C66) are on the main board."
 		(exclude_from_sim no)
 		(at 15.24 137.16 0)
 		(effects
@@ -1641,9 +1641,9 @@
 		)
 		(uuid "b6d07151-74cb-4f41-a5b6-b246d6b2457c")
 	)
-	(text "12 V mode boost (plug-in module): XL6019E1, VOUT = 1.25V x (1 + 100k/3.16k + 100k/13.3k) - Vdac x 100k/13.3k = 26..50 V.\nA boost cannot go below MAIN_IN minus the diode drop: use it only when MAIN_IN <= ~24 V (VIN abs max 45 V). Diode >= 60 V; tab = SW node."
+	(text "12 V mode boost (plug-in module): XL6019E1, VOUT = 1.25V x (1 + 100k/3.16k +\n  100k/13.3k) - Vdac x 100k/13.3k = 26..50 V.\nA boost cannot go below MAIN_IN minus the diode drop: use it only when MAIN_IN\n  <= ~24 V (VIN abs max 45 V). Diode >= 60 V; tab = SW node."
 		(exclude_from_sim no)
-		(at 40.64 17.78 0)
+		(at 40.64 27.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2261,7 +2261,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 97.79 67.31 0)
+			(at 95.25 70.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2327,7 +2327,7 @@
 		(dnp no)
 		(uuid "0405c682-0ef3-4274-925b-e7d64b91f2ca")
 		(property "Reference" "C3"
-			(at 81.28 53.34 0)
+			(at 82.24 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2337,7 +2337,7 @@
 			)
 		)
 		(property "Value" "1uF/50V"
-			(at 83.82 57.15 0)
+			(at 84.14 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2417,7 +2417,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 68.58 62.23 0)
+			(at 66.04 65.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2560,7 +2560,7 @@
 		(dnp no)
 		(uuid "32b9b4c9-5cbf-4c64-a166-8b982b0a44bf")
 		(property "Reference" "R2"
-			(at 140.97 82.55 0)
+			(at 140.63 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2570,7 +2570,7 @@
 			)
 		)
 		(property "Value" "3.16K"
-			(at 140.97 85.09 0)
+			(at 142.53 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2749,7 +2749,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 140.97 91.44 0)
+			(at 138.43 94.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2826,7 +2826,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 57.15 62.23 0)
+			(at 54.61 65.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2903,7 +2903,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 81.28 62.23 0)
+			(at 78.74 65.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2980,7 +2980,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 156.21 91.44 0)
+			(at 153.67 94.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3057,13 +3057,14 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 49.53 64.516 0)
+			(at 52.07 62.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -3134,7 +3135,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 47.752 53.34 0)
+			(at 52.07 47.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3200,7 +3201,7 @@
 		(dnp no)
 		(uuid "64559263-83db-443b-9ab9-3266b23fed37")
 		(property "Reference" "R5"
-			(at 156.21 82.55 0)
+			(at 155.87 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3210,7 +3211,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 156.21 85.09 0)
+			(at 157.77 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3668,7 +3669,7 @@
 		(dnp no)
 		(uuid "755dc27f-4283-4b1f-a26c-e0f88ff3f466")
 		(property "Reference" "C2"
-			(at 68.58 53.34 0)
+			(at 69.54 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3678,7 +3679,7 @@
 			)
 		)
 		(property "Value" "10uF/50V"
-			(at 71.374 57.15 0)
+			(at 71.44 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3747,7 +3748,7 @@
 		(dnp no)
 		(uuid "7e4d786a-56dc-43e7-9ba4-a76c6d15060e")
 		(property "Reference" "C1"
-			(at 57.15 53.34 0)
+			(at 58.11 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3757,7 +3758,7 @@
 			)
 		)
 		(property "Value" "10uF/50V"
-			(at 59.69 56.896 0)
+			(at 60.01 57.15 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3826,7 +3827,7 @@
 		(dnp no)
 		(uuid "a1c9dbca-db04-432a-b85f-40f63e8d8134")
 		(property "Reference" "R3"
-			(at 148.59 82.55 0)
+			(at 148.25 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3836,7 +3837,7 @@
 			)
 		)
 		(property "Value" "13.3K"
-			(at 148.59 85.09 0)
+			(at 150.15 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3916,7 +3917,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 123.19 69.85 0)
+			(at 120.65 72.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3982,7 +3983,7 @@
 		(dnp no)
 		(uuid "daee80ca-b9b5-432f-834f-2f9ff18d64d4")
 		(property "Reference" "R1"
-			(at 133.35 82.55 0)
+			(at 133.01 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3992,7 +3993,7 @@
 			)
 		)
 		(property "Value" "100K"
-			(at 133.35 85.09 0)
+			(at 134.91 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

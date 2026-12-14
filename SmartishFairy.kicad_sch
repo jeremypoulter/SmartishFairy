@@ -7623,7 +7623,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Level shifting: 3V3 buffers (5V-tolerant inputs) for DIN/CLK in, 5V AHCT buffer for DOUT out. CLK is input-only\n(daisy-chain passes CLK through J13/J14 pin 2). The 100k pull-downs keep the inputs defined when no source is connected.\nR94/R95 (330R) join the buffered DIN/CLK to the 3V3 nodes shared with the D1 mini SPI lines, so the ESP overrides external data while it drives."
+	(text "Level shifting: 3V3 buffers (5V-tolerant inputs) for DIN/CLK in, 5V AHCT buffer\n  for DOUT out. CLK is input-only (daisy-chain passes CLK through J13/J14 pin\n  2). The 100k pull-downs keep the inputs defined when no source is connected.\nR94/R95 (330R) join the buffered DIN/CLK to the 3V3 nodes shared with the D1\n  mini SPI lines, so the ESP overrides external data while it drives."
 		(exclude_from_sim no)
 		(at 15.24 205.74 0)
 		(effects
@@ -7634,7 +7634,7 @@
 		)
 		(uuid "4ba39eba-323e-4ae1-a0b9-290c978b0651")
 	)
-	(text "Optional ESP module (WLED, ESPHome...): Wemos D1 mini generic pinout on two 1x8 sockets, stacked above the board (low parts may sit underneath).\nSPI master -> RP2040 SPI0 slave, all 3V3: D5 SCK -> CLK, D7 MOSI -> DIN (both via the 3V3 nodes behind R94/R95), D6 MISO <- DOUT, D8 CS -> ESP_CS.\n3-pin header 5V/DATA/GND: DATA joins the 5V-tolerant DIN input before the buffer (single-wire WS2812 data). Powered from the main-power 5V only (not USB); flash it through its own USB."
+	(text "Optional ESP module (WLED, ESPHome...): Wemos D1 mini generic pinout on two 1x8\n  sockets, stacked above the board (low parts may sit underneath).\nSPI master -> RP2040 SPI0 slave, all 3V3: D5 SCK -> CLK, D7 MOSI -> DIN (both\n  via the 3V3 nodes behind R94/R95), D6 MISO <- DOUT, D8 CS -> ESP_CS.\n3-pin header 5V/DATA/GND: DATA joins the 5V-tolerant DIN input before the buffer\n  (single-wire WS2812 data). Powered from the main-power 5V only (not USB);\n  flash it through its own USB."
 		(exclude_from_sim no)
 		(at 174.498 207.518 0)
 		(effects
@@ -10732,7 +10732,7 @@
 			)
 		)
 		(property "Value" "74LVC2G17"
-			(at 106.172 282.448 0)
+			(at 95.25 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10999,7 +10999,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 205.74 302.26 0)
+			(at 201.93 303.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11245,7 +11245,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 121.92 299.72 0)
+			(at 116.84 297.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11727,7 +11727,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 229.87 242.57 0)
+			(at 227.33 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11804,7 +11804,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 259.08 63.5 0)
+			(at 256.54 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12129,7 +12129,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 77.47 31.75 0)
+			(at 74.93 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12212,7 +12212,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 92.71 322.58 0)
+			(at 93.98 321.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12278,7 +12278,7 @@
 		(dnp no)
 		(uuid "58e1edc8-4b73-474d-82bd-f3407f4677f0")
 		(property "Reference" "R41"
-			(at 45.72 220.98 0)
+			(at 43.18 225.425 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12288,7 +12288,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 45.72 223.52 0)
+			(at 41.275 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12368,7 +12368,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 86.36 128.27 0)
+			(at 81.28 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12700,7 +12700,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 63.5 233.68 0)
+			(at 58.42 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12931,7 +12931,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 259.08 101.6 0)
+			(at 250.825 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13014,7 +13014,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 77.47 34.29 0)
+			(at 74.93 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13342,7 +13342,7 @@
 		(dnp no)
 		(uuid "967880c9-5e86-4484-a4e6-789db1e5521b")
 		(property "Reference" "C42"
-			(at 121.92 290.83 0)
+			(at 114.935 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13352,7 +13352,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 121.92 293.37 0)
+			(at 114.3 290.195 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13432,7 +13432,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 279.4 0)
+			(at 125.73 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13738,7 +13738,7 @@
 		(dnp no)
 		(uuid "ae085a43-4a8c-4f7f-a74b-90ef6696abd1")
 		(property "Reference" "R93"
-			(at 63.5 250.19 0)
+			(at 57.785 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13748,7 +13748,7 @@
 			)
 		)
 		(property "Value" "100K"
-			(at 63.5 252.73 0)
+			(at 57.15 253.365 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14146,7 +14146,7 @@
 		(dnp no)
 		(uuid "c44b8b4c-3d25-41bf-93df-aeaabccca92e")
 		(property "Reference" "U9"
-			(at 95.25 294.64 0)
+			(at 109.22 307.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14156,7 +14156,7 @@
 			)
 		)
 		(property "Value" "74AHCT1G125"
-			(at 102.108 314.198 0)
+			(at 114.808 309.753 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14339,7 +14339,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 259.08 22.86 0)
+			(at 256.54 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14489,7 +14489,7 @@
 		(dnp no)
 		(uuid "e40696bf-3930-48ce-a37e-f10ca0d286ba")
 		(property "Reference" "R43"
-			(at 132.08 307.34 0)
+			(at 129.54 311.785 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14499,7 +14499,7 @@
 			)
 		)
 		(property "Value" "33R"
-			(at 132.08 309.88 0)
+			(at 127.635 311.785 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14912,7 +14912,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 97.79 288.29 0)
+			(at 92.71 285.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14978,7 +14978,7 @@
 		(dnp no)
 		(uuid "efd07554-9b22-4761-bd43-22c98156a5bc")
 		(property "Reference" "C41"
-			(at 124.46 270.51 0)
+			(at 126.365 271.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14988,7 +14988,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 124.46 273.05 0)
+			(at 127 269.875 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15159,7 +15159,7 @@
 			)
 		)
 		(property "Value" "VBUS"
-			(at 106.68 162.56 0)
+			(at 104.14 159.385 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15320,7 +15320,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 63.5 259.08 0)
+			(at 64.77 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15559,7 +15559,7 @@
 		(dnp no)
 		(uuid "fba70d6c-c2d9-48d5-aaed-28352d10c560")
 		(property "Reference" "R42"
-			(at 45.72 246.38 0)
+			(at 43.18 250.825 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15569,7 +15569,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 45.72 248.92 0)
+			(at 41.275 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15729,7 +15729,7 @@
 		(dnp no)
 		(uuid "ffe69a82-7ead-43d8-b8a8-f53e5d22a1ef")
 		(property "Reference" "R92"
-			(at 63.5 224.79 0)
+			(at 57.785 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15739,7 +15739,7 @@
 			)
 		)
 		(property "Value" "100K"
-			(at 63.5 227.33 0)
+			(at 57.15 224.155 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15824,14 +15824,14 @@
 			)
 		)
 		(property "Sheetfile" "driver.kicad_sch"
-			(at 217.17 123.7746 0)
+			(at 215.9 123.7746 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
+				(justify right top)
 			)
 		)
 		(pin "OUT1A" output
@@ -16030,7 +16030,7 @@
 			)
 		)
 		(property "Sheetfile" "power.kicad_sch"
-			(at 109.22 169.4946 0)
+			(at 109.22 187.4646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16256,7 +16256,7 @@
 			)
 		)
 		(property "Sheetfile" "controler.kicad_sch"
-			(at 109.22 114.8846 0)
+			(at 109.22 132.8546 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16572,14 +16572,14 @@
 			)
 		)
 		(property "Sheetfile" "driver.kicad_sch"
-			(at 217.17 85.6746 0)
+			(at 215.9 85.6746 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
+				(justify right top)
 			)
 		)
 		(pin "OUT1A" output
@@ -16778,14 +16778,14 @@
 			)
 		)
 		(property "Sheetfile" "driver.kicad_sch"
-			(at 217.17 45.0346 0)
+			(at 215.9 45.0346 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left top)
+				(justify right top)
 			)
 		)
 		(pin "OUT1A" output
