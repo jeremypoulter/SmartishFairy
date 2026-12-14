@@ -614,12 +614,37 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Link plug for SmartishFairy per-driver supply sockets (modules/buck pinout).  No active parts.\nHeader J1 (right-angle male 2.54 mm, plugs into the same 1x9 socket as the buck module): 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND.\nPins 2,3,7,8 are bridged: HVBUS is passed through to VS (shared supply voltage).  Pins 4 and 6 are tied together and joined to the DAC pin (5) through R1 (1k), so the plug is symmetric (a reversed plug is identical).\nDetection by the MCU (default DAC code = 3.2 V, BUCK_EN input with its 10k pull-down, ID_BUCK input with its 100k pull-up):  DAC high: empty = 1, link plug = 1 (about 2.9 V), buck module = 0 (module ties ID to GND).\nOnly if the DAC-high read was 1, set the DAC to 0 V and read again: empty = 1, link plug = 0.  Never lower the DAC while a module is fitted (VS would rise to 50 V).\nGND pins 1 and 9 are not connected on the plug."
+		(exclude_from_sim no)
+		(at 15.24 88.138 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "15abf0cc-6e04-4aa9-958c-43fb2152fc2b")
+	)
 	(no_connect
-		(at 15.24 53.34)
+		(at 29.21 72.39)
+		(uuid "920742da-e584-4569-8304-a9eee0a324dd")
+	)
+	(no_connect
+		(at 29.21 52.07)
 		(uuid "b0f5590b-0002-47d9-8b91-6f96b4a8d6fa")
 	)
+	(label "DAC"
+		(at 64.77 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "342b9a20-2cdd-452e-bc79-9ddd51441531")
+	)
 	(label "HVBUS_VS"
-		(at 15.24 55.88 180)
+		(at 29.21 54.61 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -628,38 +653,18 @@
 		)
 		(uuid "439b2387-19cc-48fe-857c-8eb305388f58")
 	)
-	(label "HVBUS_VS"
-		(at 15.24 58.42 180)
+	(label "LINK_X"
+		(at 64.77 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "6e2c2983-655c-4459-95c3-29ece675c75d")
+		(uuid "5c11607c-2c04-4f6c-842d-b229b62a56db")
 	)
 	(label "LINK_X"
-		(at 15.24 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7144a2a8-eb00-4233-a8c8-923c3b43d519")
-	)
-	(label "DAC"
-		(at 15.24 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b6aa9e06-a016-4fd7-bc37-0870f4849591")
-	)
-	(label "LINK_X"
-		(at 15.24 66.04 180)
+		(at 29.21 64.77 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -669,17 +674,17 @@
 		(uuid "6056fb47-fc38-4716-8c95-fb39c94e63f6")
 	)
 	(label "HVBUS_VS"
-		(at 15.24 68.58 180)
+		(at 29.21 57.15 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "dc156972-a00a-4dd2-961d-bbe15166c038")
+		(uuid "6e2c2983-655c-4459-95c3-29ece675c75d")
 	)
 	(label "HVBUS_VS"
-		(at 15.24 71.12 180)
+		(at 29.21 69.85 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -688,33 +693,118 @@
 		)
 		(uuid "70a2e142-4067-4bcb-8cd1-a55bc99a4e7d")
 	)
-	(no_connect
-		(at 15.24 73.66)
-		(uuid "920742da-e584-4569-8304-a9eee0a324dd")
+	(label "LINK_X"
+		(at 29.21 59.69 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7144a2a8-eb00-4233-a8c8-923c3b43d519")
 	)
 	(label "DAC"
-		(at 50.8 59.69 0)
+		(at 29.21 62.23 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "342b9a20-2cdd-452e-bc79-9ddd51441531")
+		(uuid "b6aa9e06-a016-4fd7-bc37-0870f4849591")
 	)
-	(label "LINK_X"
-		(at 50.8 67.31 0)
+	(label "HVBUS_VS"
+		(at 29.21 67.31 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "5c11607c-2c04-4f6c-842d-b229b62a56db")
+		(uuid "dc156972-a00a-4dd2-961d-bbe15166c038")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 64.77 62.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d6f4458-f4d0-4e4f-8329-3166a86ea160")
+		(property "Reference" "R1"
+			(at 67.31 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 67.31 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 64.77 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 64.77 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fda4a214-f866-42d0-ab9c-fc786298b57f")
+		)
+		(pin "2"
+			(uuid "4d064a1e-c401-4a0f-9ce9-81fa62192c42")
+		)
+		(instances
+			(project "link_plug"
+				(path "/b3739dcc-6803-4211-8b3e-3f03be0e2845"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x09_Pin")
-		(at 20.32 63.5 0)
+		(at 34.29 62.23 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -725,7 +815,7 @@
 		(dnp no)
 		(uuid "aa1da991-797b-4bc6-ac89-6afa02714629")
 		(property "Reference" "J1"
-			(at 20.32 58.42 0)
+			(at 34.29 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -735,7 +825,7 @@
 			)
 		)
 		(property "Value" "Link_Plug"
-			(at 20.32 88.9 0)
+			(at 35.56 45.974 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -745,36 +835,36 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Horizontal"
-			(at 20.32 63.5 0)
+			(at 34.29 62.23 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Datasheet" ""
-			(at 20.32 63.5 0)
+			(at 34.29 62.23 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x09, script generated"
-			(at 20.32 63.5 0)
+			(at 34.29 62.23 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -813,94 +903,10 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:R")
-		(at 50.8 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4d6f4458-f4d0-4e4f-8329-3166a86ea160")
-		(property "Reference" "R1"
-			(at 53.34 62.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 53.34 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 50.8 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 50.8 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fda4a214-f866-42d0-ab9c-fc786298b57f")
-		)
-		(pin "2"
-			(uuid "4d064a1e-c401-4a0f-9ce9-81fa62192c42")
-		)
-		(instances
-			(project "link_plug"
-				(path "/b3739dcc-6803-4211-8b3e-3f03be0e2845"
-					(reference "R1")
-					(unit 1)
-				)
-			)
+	(sheet_instances
+		(path "/"
+			(page "1")
 		)
 	)
-	(text "Link plug for SmartishFairy per-driver supply sockets (modules/buck pinout).  No active parts.\nHeader J1 (right-angle male 2.54 mm, plugs into the same 1x9 socket as the buck module): 1 GND, 2 HVBUS, 3 VS, 4 BUCK_EN, 5 DAC, 6 ID_BUCK, 7 VS, 8 HVBUS, 9 GND.\nPins 2,3,7,8 are bridged: HVBUS is passed through to VS (shared supply voltage).  Pins 4 and 6 are tied together and joined to the DAC pin (5) through R1 (1k), so the plug is symmetric (a reversed plug is identical).\nDetection by the MCU (default DAC code = 3.2 V, BUCK_EN input with its 10k pull-down, ID_BUCK input with its 100k pull-up):  DAC high: empty = 1, link plug = 1 (about 2.9 V), buck module = 0 (module ties ID to GND).\nOnly if the DAC-high read was 1, set the DAC to 0 V and read again: empty = 1, link plug = 0.  Never lower the DAC while a module is fitted (VS would rise to 50 V).\nGND pins 1 and 9 are not connected on the plug."
-		(exclude_from_sim no)
-		(at 15.24 90.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "15abf0cc-6e04-4aa9-958c-43fb2152fc2b")
-	)
+	(embedded_fonts no)
 )
