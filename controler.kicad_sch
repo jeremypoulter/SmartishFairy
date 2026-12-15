@@ -416,8 +416,8 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J2"
-				(at -10.16 0.635 0)
+			(property "Reference" "J"
+				(at -2.54 16.51 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -428,14 +428,14 @@
 				)
 			)
 			(property "Value" "Conn_ARM_JTAG_SWD_10"
-				(at -10.16 -1.905 0)
+				(at -2.54 13.97 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
+					(justify right bottom)
 				)
 			)
 			(property "Footprint" ""
@@ -649,10 +649,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
+				(pin output line
 					(at 12.7 2.54 180)
 					(length 2.54)
-					(name "SWDCLK/TCK"
+					(name "SWCLK/TCK"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1263,6 +1263,17 @@
 				)
 			)
 			(property "Description" "Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2278,7 +2289,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin input line
 					(at -25.4 -27.94 0)
 					(length 3.81)
 					(name "SWCLK"
@@ -2923,7 +2934,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm"
+			(property "Footprint" "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2934,7 +2945,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "http://www.winbond.com/resource-files/w25q128jv_dtr%20revc%2003272018%20plus.pdf"
+			(property "Datasheet" "https://www.winbond.com/resource-files/w25q128jv_dtr%20revc%2003272018%20plus.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2945,7 +2956,7 @@
 					)
 				)
 			)
-			(property "Description" "128Mb Serial Flash Memory, Standard/Dual/Quad SPI, SOIC-8"
+			(property "Description" "128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2967,7 +2978,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOIC*5.23x5.23mm*P1.27mm*"
+			(property "ki_fp_filters" "*SOIC*5.3x5.3mm*P1.27mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5596,7 +5607,7 @@
 		)
 		(uuid "009401a1-537d-4b7a-9bde-aa3980aa91c9")
 	)
-	(label "QSDI_SD2"
+	(label "QSPI_SD2"
 		(at 259.08 132.08 0)
 		(effects
 			(font
@@ -5616,7 +5627,7 @@
 		)
 		(uuid "19e7e57c-297a-4033-937a-b1f719edcdcb")
 	)
-	(label "QSDI_SD3"
+	(label "QSPI_SD3"
 		(at 80.01 78.74 180)
 		(effects
 			(font
@@ -5646,7 +5657,7 @@
 		)
 		(uuid "3ffbadb4-6ffd-41d6-b555-e2370b25025b")
 	)
-	(label "QSDI_SD3"
+	(label "QSPI_SD3"
 		(at 259.08 134.62 0)
 		(effects
 			(font
@@ -5696,7 +5707,7 @@
 		)
 		(uuid "84b40a30-9e4d-4089-80fd-08ffa983d564")
 	)
-	(label "QSDI_SCLK"
+	(label "QSPI_SCLK"
 		(at 259.08 124.46 0)
 		(effects
 			(font
@@ -5786,7 +5797,7 @@
 		)
 		(uuid "b0af8f4a-38ac-46e2-a58e-416b9a4d2c69")
 	)
-	(label "QSDI_SD1"
+	(label "QSPI_SD1"
 		(at 80.01 73.66 180)
 		(effects
 			(font
@@ -5796,7 +5807,7 @@
 		)
 		(uuid "b97cff9c-8fca-4d2e-9b30-c58f2ea4b63c")
 	)
-	(label "QSDI_SD2"
+	(label "QSPI_SD2"
 		(at 80.01 76.2 180)
 		(effects
 			(font
@@ -5836,7 +5847,7 @@
 		)
 		(uuid "cdbfb3bf-d5cd-4f60-a1c5-4768a313e39c")
 	)
-	(label "QSDI_SD1"
+	(label "QSPI_SD1"
 		(at 259.08 129.54 0)
 		(effects
 			(font
@@ -5876,7 +5887,7 @@
 		)
 		(uuid "fb7fd2ca-6871-4e03-a46b-2363af6523ce")
 	)
-	(label "QSDI_SCLK"
+	(label "QSPI_SCLK"
 		(at 80.01 81.28 180)
 		(effects
 			(font
@@ -8055,7 +8066,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_5.23x5.23mm_P1.27mm"
+		(property "Footprint" "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
 			(at 246.38 129.54 0)
 			(hide yes)
 			(show_name no)
