@@ -1142,7 +1142,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm"
+			(property "Footprint" "SmartishFairy:QFN-32-1EP_5x5mm_P0.5mm_EP3.8x3.1mm_L6226Q"
 				(at 1.27 60.96 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4301,7 +4301,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm"
+		(property "Footprint" "SmartishFairy:QFN-32-1EP_5x5mm_P0.5mm_EP3.8x3.1mm_L6226Q"
 			(at 168.275 69.215 0)
 			(hide yes)
 			(show_name no)
@@ -5424,7 +5424,7 @@
 				)
 			)
 		)
-		(property "Value" "22K"
+		(property "Value" "11K"
 			(at 139.7 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6120,7 +6120,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22K"
+		(property "Value" "11K"
 			(at 132.08 121.285 0)
 			(show_name no)
 			(do_not_autoplace no)

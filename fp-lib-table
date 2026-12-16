@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "SmartishFairy")(type "KiCad")(uri "${KIPRJMOD}/SmartishFairy.pretty")(options "")(descr "Project footprints"))
+)

@@ -6,7 +6,7 @@
     (property "Value" "L6226Q" (at 0 -1.27 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm" (at 1.27 60.96 0)
+    (property "Footprint" "SmartishFairy:QFN-32-1EP_5x5mm_P0.5mm_EP3.8x3.1mm_L6226Q" (at 1.27 60.96 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "https://www.st.com/resource/en/datasheet/l6226q.pdf" (at -2.54 57.15 0)
