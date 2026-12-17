@@ -34,3 +34,5 @@ fp-info-cache
 *.gbrjob
 *auto_saved_files#
 
+build/
+modules/*/*.kicad_prl
